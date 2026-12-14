@@ -14,6 +14,14 @@ if (menuButton && navLinks) {
     menuButton.textContent = "☰";
   }));
 }
+document.querySelectorAll(".nav-group").forEach(group => {
+  const toggle = group.querySelector(".nav-toggle");
+  if (!toggle) return;
+  toggle.addEventListener("click", () => {
+    const open = group.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+});
 const tabs = [...document.querySelectorAll("[data-day]")];
 if (tabs.length) {
   const showDay = selected => {

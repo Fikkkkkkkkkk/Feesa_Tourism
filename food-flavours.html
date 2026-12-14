@@ -21,11 +21,20 @@
     <button class="menu-button" id="menu-button" type="button" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">☰</button>
     <nav class="nav-links" id="nav-links" aria-label="Main navigation">
       <a href="index.html">Home</a>
-      <a href="index.html#home-about-title">About</a>
-      <a href="index.html#home-explore-title" aria-current="page">Explore Penang</a>
-      <a href="itinerary.html">3-Day Itinerary</a>
-      <a href="index.html#home-muslim-title">Muslim-Friendly Travel</a>
-      <a class="button" href="mailto:hello@feesa-penang.com?subject=Penang%20trip%20enquiry">Plan Your Trip</a>
+      <a href="about.html">About</a>
+      <div class="nav-group">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="explore-menu" aria-current="page">Explore Penang <span aria-hidden="true">▾</span></button>
+        <div class="nav-menu" id="explore-menu">
+          <a href="food-flavours.html" aria-current="page">Food &amp; Flavours</a>
+          <a href="culture-traditions.html">Culture &amp; Traditions</a>
+          <a href="entertainment-recreation.html">Entertainment &amp; Recreation</a>
+          <a href="places-to-explore.html">Places to Explore</a>
+          <a href="history-heritage.html">History &amp; Heritage</a>
+          <a href="mosques-islamic-heritage.html">Mosques &amp; Islamic Heritage</a>
+        </div>
+      </div>
+      <a href="itinerary.html">Itinerary</a>
+      <a class="button" href="contact.html">Contact Us</a>
     </nav>
   </div></header>
 
@@ -38,12 +47,6 @@
         <p>Indulge in Penang's rich culinary heritage, from iconic nasi kandar to local delights and Muslim-friendly dining.</p>
       </div>
     </section>
-
-    <div class="wrap">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html">Home</a><span aria-hidden="true">&rsaquo;</span><a href="index.html#home-explore-title">Explore Penang</a><span aria-hidden="true">&rsaquo;</span><strong aria-current="page">Food &amp; Flavours</strong>
-      </nav>
-    </div>
 
     <section class="section" aria-labelledby="food-overview-heading">
       <div class="wrap split">
@@ -164,15 +167,15 @@
         <a class="home-footer-brand" href="index.html" aria-label="Penang Aesthetic Trail home"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 35h30M9 35V19h22v16M12 19l8-12 8 12M16 35V25h8v10M14 19v-6m12 6v-6M20 7V3M7 24h4m18 0h4"/></svg><span>Penang<br>Aesthetic Trail</span></a>
         <p>Heritage · Culture · Experience</p>
       </div>
-      <div class="footer-links"><h2>Quick Links</h2><a href="index.html">Home</a><a href="index.html#home-about-title">About Us</a><a href="index.html#home-explore-title">Explore Penang</a><a href="itinerary.html">3-Day Itinerary</a></div>
-      <div class="footer-links"><h2>Support</h2><a href="index.html#home-muslim-title">Travel Essentials</a><a href="mailto:hello@feesa-penang.com">Contact Us</a></div>
+      <div class="footer-links"><h2>Quick Links</h2><a href="index.html">Home</a><a href="about.html">About Us</a><a href="index.html#home-explore-title">Explore Penang</a><a href="itinerary.html">Itinerary</a></div>
+      <div class="footer-links"><h2>Support</h2><a href="index.html#home-muslim-title">Travel Essentials</a><a href="contact.html">Contact Us</a></div>
       <div class="footer-social"><h2>Follow Us</h2><div class="social-icons" aria-label="Social accounts pending">
         <span class="social-icon" role="img" aria-label="Instagram profile pending" title="Instagram profile pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
         <span class="social-icon" role="img" aria-label="Facebook profile pending" title="Facebook profile pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14 7h-2c-1 0-1.5.7-1.5 1.8V18m-2.3-6h6" stroke-width="2"/></svg></span>
         <span class="social-icon" role="img" aria-label="YouTube channel pending" title="YouTube channel pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg></span>
         <span class="social-icon" role="img" aria-label="TikTok profile pending" title="TikTok profile pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v12.4a4.1 4.1 0 1 1-4.1-4.1M14 5c1.1 2.3 2.9 3.6 5.4 3.8"/></svg></span>
       </div></div>
-      <div class="footer-cta"><h2>Plan Your Trip Today!</h2><p>Discover Penang, your way.</p><a class="button light" href="mailto:hello@feesa-penang.com?subject=Penang%20trip%20enquiry">Get Started</a></div>
+      <div class="footer-cta"><h2>Plan Your Trip Today!</h2><p>Discover Penang, your way.</p><a class="button light" href="contact.html">Get Started</a></div>
     </div>
     <div class="wrap home-footer-bottom"><span>© <span id="year">2026</span> Penang Aesthetic Trail by FEESA. All rights reserved.</span><div class="footer-legal"><span class="footer-pending" title="Page coming soon">Privacy Policy</span><span aria-hidden="true">|</span><span class="footer-pending" title="Page coming soon">Terms &amp; Conditions</span></div></div>
   </footer>
