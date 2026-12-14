@@ -1,2 +1,10 @@
+﻿PROJECT_HANDOFF.md
+additional-info.pdf
 site-additional-info.docx
 Penang Aesthetic Trail Travel Website Mockup.png
+
+.DS_Store
+Thumbs.db
+.vscode/
+*.tmp
+*.log

@@ -67,7 +67,7 @@ if (enquiryForm) {
     button.textContent = "Preparing your email…";
     status.textContent = "Opening your email app. Your enquiry has not been sent yet.";
     setTimeout(() => {
-      location.href = "mailto:hello@feesa-penang.com?subject=" +
+      location.href = "mailto:aesthetictravel&tours@gmail.com?subject=" +
         encodeURIComponent("FEESA Penang trip enquiry") + "&body=" + encodeURIComponent(body);
       button.disabled = false;
       button.textContent = "Open email to send";

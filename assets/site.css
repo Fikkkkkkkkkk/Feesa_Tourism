@@ -100,6 +100,17 @@ button, input, select, textarea { font: inherit; }
 .info-card h3 { font-size: 1.3rem; }
 .info-card p { margin-bottom: 0; color: var(--muted); }
 .info-card a { font-weight: 700; text-underline-offset: 3px; }
+.card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: 0 8px 24px #102e270b; }
+.card-media { aspect-ratio: 16 / 10; overflow: hidden; background: #e9eee3; }
+.card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.card:hover .card-media img { transform: scale(1.04); }
+.card-body { display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 22px 24px 24px; }
+.card-body h3 { margin: 0; font-size: 1.3rem; }
+.card-body p { margin: 0; color: var(--muted); }
+.status-pill { align-self: flex-start; padding: 4px 11px; border-radius: 999px; background: #e7efe6; color: var(--green); font-size: .78rem; font-weight: 700; letter-spacing: .02em; }
+.card-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.meta-chip { padding: 5px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--cream); color: var(--ink); font-size: .82rem; font-weight: 600; }
+.card-cta { align-self: flex-start; margin-top: auto; min-height: 40px; padding: 8px 16px; border-radius: 999px; font-size: .85rem; }
 .cards-photo { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
 .photo-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
 .photo-card img { width: 100%; height: 290px; object-fit: cover; }
@@ -409,7 +420,7 @@ h1,h2,h3 { letter-spacing: -.035em; }
 
 /* Single-page navigation while secondary pages are rebuilt. */
 .home-page [id="home-about-title"], .home-page [id="home-explore-title"], .home-page [id="home-muslim-title"], #featured-itinerary { scroll-margin-top: 90px; }
-.home-tiles .tile { cursor: default; }
+.home-tiles .tile { cursor: pointer; }
 .home-itinerary:hover img { transform: none; }
 
 /* Featured itinerary: photograph under a slanted green panel. */
@@ -466,4 +477,64 @@ h1,h2,h3 { letter-spacing: -.035em; }
   .footer-identity { grid-column: 1 / -1; }
   .home-footer-bottom { align-items: flex-start; flex-direction: column; }
   .footer-legal { justify-content: flex-start; }
+}
+
+/* Explore destination pages share the homepage branding. */
+.food-page, .coming-page { background: var(--cream); }
+.food-banner { min-height: 300px; }
+.food-banner > img { object-position: center 53%; }
+.food-banner::before { background: linear-gradient(90deg, #102e27d6, #102e2750 58%, #102e2710); }
+.food-banner .banner-content { padding-block: 70px 48px; }
+.food-content { padding-top: 28px; padding-bottom: 55px; }
+.breadcrumb strong { color: var(--ink); font-weight: 700; }
+.food-lead { max-width: 67ch; margin-bottom: 24px; line-height: 1.5; }
+.food-destinations-title { margin: 0 0 15px; font-size: clamp(1.55rem, 2.2vw, 2.1rem); }
+.food-layout { grid-template-columns: minmax(0, 1fr) 270px; gap: 26px; align-items: stretch; }
+.food-layout h2 { margin: 0 0 15px; font-size: clamp(1.55rem, 2.2vw, 2.1rem); }
+.food-cards { gap: 14px; align-items: stretch; }
+.food-card { min-width: 0; border: 1px solid #e8dece; box-shadow: 0 5px 15px #372b1920; }
+.food-card img { height: clamp(150px, 15vw, 205px); object-position: center 54%; background: #d9d0b9; }
+.food-card div { min-height: 100px; padding: 13px 14px 16px; }
+.food-card h3 { font-size: .98rem; }
+.food-card p { font-size: .84rem; line-height: 1.35; }
+.food-info { margin-top: 0; padding: 22px; }
+.food-info h2 { margin-bottom: 16px; font: 700 1rem/1.3 "DM Sans", sans-serif; letter-spacing: 0; }
+.food-info .check-list li { padding-bottom: 15px; line-height: 1.4; }
+.food-info .check-list li:last-child { padding-bottom: 0; }
+.food-experience { display: block; margin-top: 30px; padding: 17px 24px 20px; }
+.food-experience h2 { margin: 0 0 12px; font: 700 1rem/1.3 "DM Sans", sans-serif; letter-spacing: 0; }
+.food-experience-items { display: grid; grid-template-columns: repeat(4, 1fr); }
+.food-category { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; padding: 6px 12px; border: 0; border-right: 1px solid #d7dbce; border-radius: 7px; background: transparent; color: var(--ink); text-align: center; cursor: pointer; transition: background-color .2s ease, box-shadow .2s ease, color .2s ease; }
+.food-category:last-child { border-right: 0; }
+.food-category:hover { background: #dce5d9; }
+.food-category.is-selected { background: #d7e1d3; box-shadow: inset 0 -3px var(--green); }
+.food-category:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.food-experience-items svg { width: 30px; height: 30px; stroke-width: 2.25; }
+.food-experience-items span { font-size: .85rem; font-weight: 700; line-height: 1.3; }
+.coming-banner { min-height: 260px; }
+.coming-content { max-width: 680px; padding: 65px 0 100px; }
+.coming-content h2 { margin-bottom: 10px; }
+.coming-content p:not(.eyebrow) { margin-bottom: 22px; }
+@media (max-width: 900px) {
+  .food-layout { grid-template-columns: 1fr; }
+  .food-info { margin-top: 0; }
+}
+@media (max-width: 600px) {
+  .food-banner { min-height: 235px; }
+  .food-banner .banner-content { padding-block: 55px 32px; }
+  .food-banner h1 { font-size: clamp(2.5rem, 10vw, 3.5rem); }
+  .food-content { padding-top: 24px; padding-bottom: 40px; }
+  .food-lead { margin-bottom: 26px; }
+  .food-layout h2 { font-size: 1.65rem; }
+  .food-cards { gap: 13px; }
+  .food-card { display: grid; grid-template-columns: 42% 58%; }
+  .food-card img { height: 100%; min-height: 145px; }
+  .food-card div { display: flex; flex-direction: column; justify-content: center; min-height: 145px; }
+  .food-experience { padding: 18px; }
+  .food-experience-items { grid-template-columns: repeat(2, 1fr); gap: 12px 0; }
+  .food-category:nth-child(2) { border-right: 0; }
+  .coming-content { padding: 45px 0 75px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .food-category { transition: none; }
 }

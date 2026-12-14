@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" role="img" aria-label="Illustrated map of George Town, Penang">
+  <rect width="640" height="210" fill="#dcece8"/>
+  <path d="M0 43c93 28 119 12 188 47s124 17 190 52 170 8 262 26v42H0Z" fill="#b6d9e1"/>
+  <path d="M0 0h640v165c-78-13-157 5-229-28S280 113 203 78 94 56 0 31Z" fill="#e8e6d4"/>
+  <g fill="none" stroke="#fff9e9" stroke-width="7" stroke-linecap="round">
+    <path d="M-15 15 606 205M18-15 458 210M149-10 549 188M312-10 630 139M471-10 641 73"/>
+    <path d="M-10 118 412-10M60 210 601-10M233 210 644 34M412 210 650 113"/>
+  </g>
+  <g fill="none" stroke="#c9c5b0" stroke-width="1.5" opacity=".7">
+    <path d="M-15 15 606 205M18-15 458 210M149-10 549 188M312-10 630 139M471-10 641 73"/>
+    <path d="M-10 118 412-10M60 210 601-10M233 210 644 34M412 210 650 113"/>
+  </g>
+  <path d="M359 82c0-17 13-30 30-30s30 13 30 30c0 23-30 53-30 53s-30-30-30-53Z" fill="#d85139" stroke="#fff" stroke-width="4"/>
+  <circle cx="389" cy="82" r="10" fill="#fff"/>
+  <rect x="417" y="80" width="163" height="37" rx="8" fill="#fffaf1" opacity=".94"/>
+  <text x="431" y="105" fill="#183f34" font-family="Arial, sans-serif" font-size="19" font-weight="700">George Town</text>
+</svg>
