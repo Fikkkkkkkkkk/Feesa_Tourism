@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=fefc3115161b">
-  <script src="assets/site.js" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=5a67293ed769">
+  <script src="assets/site.js?v=02828aecb6d5" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -62,61 +62,83 @@
           <button class="tab" type="button" role="tab" id="tab-day-3" aria-selected="false" aria-controls="day-3" data-day="day-3">Day 3: Museums &amp; Return</button>
         </div>
 
-        <div class="itinerary-grid">
-          <div>
-            <div class="day-panel" id="day-1" role="tabpanel" aria-labelledby="tab-day-1">
-              <h2>Day 1 — George Town Heritage &amp; Mosque Trail</h2>
-              <p>Departure from Shah Alam to George Town with halal dining and prayer stops.</p>
-              <ul class="timeline">
-                <li><strong>7:00 AM — Departure from Shah Alam</strong><span>Private return transport heading north to Penang.</span></li>
-                <li><strong>12:00 PM — Arrival in Penang</strong><span>Welcome briefing and orientation.</span></li>
-                <li><strong>12:30 PM — Lunch at Nasi Kandar Deen Mutiara</strong><span>Iconic Penang nasi kandar lunch (0.9 km / 4 min to next stop).</span></li>
-                <li><strong>1:30 PM — Penang Malay Gallery</strong><span>Explore Malay community heritage at Rumah Teh Bunga (2.1 km / 10 min to next stop).</span></li>
-                <li><strong>3:00 PM — Explore Little India</strong><span>Walk through George Town's vibrant heritage streets (0.75 km / 5 min to next stop).</span></li>
-                <li><strong>4:30 PM — Kapitan Keling Mosque</strong><span>Visit the historic mosque and perform jama' prayer (4.7 km / 19 min to next stop).</span></li>
-                <li><strong>5:30 PM — Check-in at Urban Suites Penang</strong><span>Settle in at Jelutong (6.4 km / 19 min to dinner).</span></li>
-                <li><strong>8:00 PM — Dinner at Gani Pasembur</strong><span>Padang Kota pasembur dinner (1.2 km / 5 min to next stop).</span></li>
-                <li><strong>9:00 PM — Leisure Walk at Padang Kota Lama</strong><span>Evening seaside stroll before returning to rest at 10:00 PM.</span></li>
-              </ul>
-            </div>
-
-            <div class="day-panel" id="day-2" role="tabpanel" aria-labelledby="tab-day-2" hidden>
-              <h2>Day 2 — Penang Hill &amp; Local Flavours</h2>
-              <p>Heritage art, waterfront clan jetties, highland views, and mosque stops (8:45 AM departure).</p>
-              <ul class="timeline">
-                <li><strong>9:00 AM — Breakfast at Makan Pagi, George Town</strong><span>5.5 km / 12 min from Urban Suites Penang.</span></li>
-                <li><strong>11:00 AM — Explore George Town Street Art</strong><span>1.3 km / 5 min from breakfast.</span></li>
-                <li><strong>12:30 PM — Visit Chew Jetty</strong><span>700 m / 3 min walk along the waterfront.</span></li>
-                <li><strong>1:15 PM — Lunch at Simple Cafe &amp; Penang State Mosque</strong><span>Jama' Taqdim prayer at Masjid Negeri Pulau Pinang.</span></li>
-                <li><strong>3:30 PM — Depart for Penang Hill</strong><span>3 km / 9 min from the mosque; explore Penang Hill from 3:50 PM.</span></li>
-                <li><strong>7:30 PM — Prayers &amp; Rest at Habib Mosque</strong><span>Evening prayer stop at Masjid Daerah Timur Laut.</span></li>
-                <li><strong>8:30 PM — Dinner at Garam Gula Georgetown</strong><span>Return to Urban Suites Penang at 9:30 PM (4.7 km / 10 min).</span></li>
-              </ul>
-            </div>
-
-            <div class="day-panel" id="day-3" role="tabpanel" aria-labelledby="tab-day-3" hidden>
-              <h2>Day 3 — Museums &amp; Return Journey</h2>
-              <p>Final morning of heritage stops and local shopping before returning to Shah Alam.</p>
-              <ul class="timeline">
-                <li><strong>8:50 AM — Breakfast at Kopitiam 7 Pagi</strong><span>1.5 km / 10 min to Muntri Street &amp; Maze Market.</span></li>
-                <li><strong>9:45 AM — Explore Muntri Street &amp; Maze Market</strong><span>0.8 km / 6 min to Penang State Museum.</span></li>
-                <li><strong>10:50 AM — Visit Penang State Museum</strong><span>Farquhar Street; 0.7 km / 5 min to Fort Cornwallis.</span></li>
-                <li><strong>11:50 AM — Explore Fort Cornwallis</strong><span>0.2 km / 3 min to lunch.</span></li>
-                <li><strong>12:50 PM — Lunch at Hameed Pata Mee Sotong</strong><span>1.3 km / 7 min to Masjid Melayu Lebuh Acheh.</span></li>
-                <li><strong>1:40 PM — Jamak Prayers at Masjid Melayu Lebuh Acheh</strong><span>0.9 km / 6 min to Jeruk Madu Pak Ali.</span></li>
-                <li><strong>2:15 PM — Shop at Jeruk Madu Pak Ali</strong><span>Local keepsakes before departing for Shah Alam at 3:10 PM.</span></li>
-              </ul>
+        <div class="itinerary-days">
+          <div class="day-panel" id="day-1" role="tabpanel" aria-labelledby="tab-day-1">
+            <div class="day-layout">
+              <div class="day-copy">
+                <h2>Day 1 — George Town Heritage &amp; Mosque Trail</h2>
+                <p>Departure from Shah Alam to George Town with halal dining and prayer stops.</p>
+                <ul class="timeline">
+                  <li><strong>7:00 AM — Departure from Shah Alam</strong><span>Private return transport heading north to Penang.</span></li>
+                  <li><strong>12:00 PM — Arrival in Penang</strong><span>Welcome briefing and orientation.</span></li>
+                  <li><strong>12:30 PM — Lunch at Nasi Kandar Deen Mutiara</strong><span>Iconic Penang nasi kandar lunch (0.9 km / 4 min to next stop).</span></li>
+                  <li><strong>1:30 PM — Penang Malay Gallery</strong><span>Explore Malay community heritage at Rumah Teh Bunga (2.1 km / 10 min to next stop).</span></li>
+                  <li><strong>3:00 PM — Explore Little India</strong><span>Walk through George Town's vibrant heritage streets (0.75 km / 5 min to next stop).</span></li>
+                  <li><strong>4:30 PM — Kapitan Keling Mosque</strong><span>Visit the historic mosque and perform jama' prayer (4.7 km / 19 min to next stop).</span></li>
+                  <li><strong>5:30 PM — Check-in at Urban Suites Penang</strong><span>Settle in at Jelutong (6.4 km / 19 min to dinner).</span></li>
+                  <li><strong>8:00 PM — Dinner at Gani Pasembur</strong><span>Padang Kota pasembur dinner (1.2 km / 5 min to next stop).</span></li>
+                  <li><strong>9:00 PM — Leisure Walk at Padang Kota Lama</strong><span>Evening seaside stroll before returning to rest at 10:00 PM.</span></li>
+                </ul>
+              </div>
+              <figure class="day-map">
+                <a href="assets/itinerary-day-1-map.webp" target="_blank" rel="noopener"><img src="assets/itinerary-day-1-map.webp" alt="Illustrated route map of Day 1, from the Shah Alam departure through Nasi Kandar Deen Mutiara, Penang Malay Gallery, Little India and Kapitan Keling Mosque to Padang Kota Lama"></a>
+                <figcaption><span>Day 1 route map</span><a href="assets/itinerary-day-1-map.webp" target="_blank" rel="noopener">View full size</a></figcaption>
+              </figure>
             </div>
           </div>
 
-          <aside class="itinerary-photo">
-            <img src="assets/penang-malay-gallery.jpg" alt="Penang Malay Gallery heritage building">
-            <div class="photo-note">
-              <h3>Travel Tips</h3>
-              <p>Dress modestly and comfortably, bring a travel prayer mat, and stay hydrated throughout the walk.</p>
+          <div class="day-panel" id="day-2" role="tabpanel" aria-labelledby="tab-day-2" hidden>
+            <div class="day-layout">
+              <div class="day-copy">
+                <h2>Day 2 — Penang Hill &amp; Local Flavours</h2>
+                <p>Heritage art, waterfront clan jetties, highland views, and mosque stops (8:45 AM departure).</p>
+                <ul class="timeline">
+                  <li><strong>9:00 AM — Breakfast at Makan Pagi, George Town</strong><span>5.5 km / 12 min from Urban Suites Penang.</span></li>
+                  <li><strong>11:00 AM — Explore George Town Street Art</strong><span>1.3 km / 5 min from breakfast.</span></li>
+                  <li><strong>12:30 PM — Visit Chew Jetty</strong><span>700 m / 3 min from the street art; 1.6 km / 7 min to Simple Cafe Penang.</span></li>
+                  <li><strong>1:15 PM — Lunch at Simple Cafe Penang &amp; Penang State Mosque</strong><span>Jama' Taqdim prayer at Masjid Negeri Pulau Pinang (7 km / 15 min from Simple Cafe).</span></li>
+                  <li><strong>3:30 PM — Depart for Penang Hill</strong><span>3 km / 9 min from the Penang State Mosque.</span></li>
+                  <li><strong>3:50 PM — Explore Penang Hill</strong><span>Funicular ride, hilltop views and nature trails.</span></li>
+                  <li><strong>7:30 PM — Prayers &amp; Rest at Habib Mosque</strong><span>Evening prayer stop at Masjid Daerah Timur Laut.</span></li>
+                  <li><strong>8:30 PM — Dinner at Garam Gula Georgetown</strong><span>6.3 km / 12 min from Penang Hill.</span></li>
+                  <li><strong>9:30 PM — Return to accommodation and rest</strong><span>4.7 km / 10 min to Urban Suites Penang.</span></li>
+                </ul>
+              </div>
+              <figure class="day-map">
+                <a href="assets/itinerary-day-2-map.webp" target="_blank" rel="noopener"><img src="assets/itinerary-day-2-map.webp" alt="Illustrated route map of Day 2, from Makan Pagi through George Town Street Art, Chew Jetty, Penang State Mosque, Penang Hill and Habib Mosque to Garam Gula Georgetown" loading="lazy"></a>
+                <figcaption><span>Day 2 route map</span><a href="assets/itinerary-day-2-map.webp" target="_blank" rel="noopener">View full size</a></figcaption>
+              </figure>
             </div>
-          </aside>
+          </div>
+
+          <div class="day-panel" id="day-3" role="tabpanel" aria-labelledby="tab-day-3" hidden>
+            <div class="day-layout">
+              <div class="day-copy">
+                <h2>Day 3 — Museums &amp; Return Journey</h2>
+                <p>Final morning of heritage stops and local shopping before returning to Shah Alam.</p>
+                <ul class="timeline">
+                  <li><strong>8:50 AM — Breakfast at Kopitiam 7 Pagi</strong><span>1.5 km / 10 min to Muntri Street &amp; Maze Market.</span></li>
+                  <li><strong>9:45 AM — Explore Muntri Street &amp; Maze Market</strong><span>0.8 km / 6 min to Penang State Museum.</span></li>
+                  <li><strong>10:50 AM — Visit Penang State Museum</strong><span>Farquhar Street; 0.7 km / 5 min to Fort Cornwallis.</span></li>
+                  <li><strong>11:50 AM — Explore Fort Cornwallis</strong><span>0.2 km / 3 min to lunch.</span></li>
+                  <li><strong>12:50 PM — Lunch at Hameed Pata Mee Sotong</strong><span>1.3 km / 7 min to Masjid Melayu Lebuh Acheh.</span></li>
+                  <li><strong>1:40 PM — Jamak Prayers at Masjid Melayu Lebuh Acheh</strong><span>0.9 km / 6 min to Jeruk Madu Pak Ali.</span></li>
+                  <li><strong>2:15 PM — Shop at Jeruk Madu Pak Ali</strong><span>Local keepsakes before departing for Shah Alam at 3:10 PM.</span></li>
+                </ul>
+              </div>
+              <figure class="day-map">
+                <a href="assets/itinerary-day-3-map.webp" target="_blank" rel="noopener"><img src="assets/itinerary-day-3-map.webp" alt="Illustrated route map of Day 3, from Kopitiam 7 Pagi through Maze Market, Penang State Museum, Fort Cornwallis, Hameed Pata Mee Sotong and Masjid Melayu Lebuh Acheh to Jeruk Madu Pak Ali" loading="lazy"></a>
+                <figcaption><span>Day 3 route map</span><a href="assets/itinerary-day-3-map.webp" target="_blank" rel="noopener">View full size</a></figcaption>
+              </figure>
+            </div>
+          </div>
+
         </div>
+
+        <aside class="itinerary-tips" aria-labelledby="tips-heading">
+          <h3 id="tips-heading">Travel Tips</h3>
+          <p>Dress modestly and comfortably, bring a travel prayer mat, and stay hydrated throughout the walk.</p>
+        </aside>
       </div>
     </section>
 
@@ -125,59 +147,84 @@
         <div class="section-head">
           <p class="eyebrow">Travel Packages</p>
           <h2 id="packages-heading">Choose Your Penang Experience</h2>
+          <p>Discover Penang through a three-day journey combining historical heritage, cultural attractions and modern recreational destinations. From exploring Little India, Kapitan Keling Mosque and Chew Jetty to enjoying Penang Hill and George Town's street art, this tour offers a balance of heritage exploration and modern tourism experiences.</p>
           <p>All packages include 2 nights at Urban Suites Penang, private return transport from Shah Alam, and local transport.</p>
         </div>
 
         <div class="package-grid">
           <article class="package">
-            <h3>Penang Starter</h3>
-            <p class="audience">Suitable for solo travellers, couples, and budget-conscious visitors.</p>
-            <p class="price">TBD</p>
-            <p class="per">Draft: From 360 (currency/unit TBD)</p>
-            <ul>
-              <li>2 nights at Urban Suites Penang</li>
-              <li>Private return transport from Shah Alam &amp; local transport</li>
-              <li>2 breakfasts &amp; 1 selected halal dinner</li>
-              <li>Penang Hill return funicular ticket</li>
-              <li>Penang State Museum admission</li>
-              <li>Personal Penang souvenir</li>
-            </ul>
-            <a class="button" href="contact.html?package=starter">Select Starter</a>
+            <div class="package-header">
+              <svg class="package-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 38h36M10 38V20l14-8 14 8v18M17 38V25h14v13M9 20l15-9 15 9M24 16v22"/></svg>
+              <h3>Penang Starter</h3>
+              <p class="audience">Suitable for solo travellers, couples, and budget-conscious visitors.</p>
+              <div class="package-price">
+                <p class="price">TBD</p>
+                <p class="per">Draft: From 360 (currency/unit TBD)</p>
+              </div>
+              <svg class="package-wave" viewBox="0 0 320 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 21 C72 4 132 35 204 17 C252 5 291 9 320 20 L320 38 L0 38 Z"/><path d="M0 29 C78 15 143 38 216 23 C262 14 294 18 320 25 L320 38 L0 38 Z"/></svg>
+            </div>
+            <div class="package-body">
+              <ul>
+                <li>2 nights at Urban Suites Penang</li>
+                <li>Private return transport from Shah Alam &amp; local transport</li>
+                <li>2 breakfasts &amp; 1 selected halal dinner</li>
+                <li>Penang Hill return funicular ticket</li>
+                <li>Penang State Museum admission</li>
+                <li>Personal Penang souvenir</li>
+              </ul>
+              <a class="button" href="contact.html?package=starter">Select Starter</a>
+            </div>
           </article>
 
           <article class="package featured">
-            <h3>Penang Lite</h3>
-            <p class="audience">Suitable for friends, classmates, and small groups.</p>
-            <p class="price">RM350</p>
-            <p class="per">per person (subject to confirmation)</p>
-            <ul>
-              <li>2 nights at Urban Suites Penang</li>
-              <li>Private return transport from Shah Alam &amp; local transport</li>
-              <li>2 breakfasts, 1 selected halal lunch &amp; 1 group halal dinner</li>
-              <li>Penang Hill return funicular ticket</li>
-              <li>Penang State Museum admission</li>
-              <li>Penang-themed postcard &amp; customized group photo card</li>
-            </ul>
-            <a class="button" href="contact.html?package=lite">Select Lite</a>
+            <div class="package-header">
+              <svg class="package-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M24 8c6 6 6 26 0 32M24 8c-6 6-6 26 0 32M10 18h28M10 30h28"/></svg>
+              <h3>Penang Lite</h3>
+              <p class="audience">Suitable for friends, classmates, and small groups.</p>
+              <div class="package-price">
+                <p class="price">RM350</p>
+                <p class="per">per person (subject to confirmation)</p>
+              </div>
+              <svg class="package-wave" viewBox="0 0 320 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 21 C72 4 132 35 204 17 C252 5 291 9 320 20 L320 38 L0 38 Z"/><path d="M0 29 C78 15 143 38 216 23 C262 14 294 18 320 25 L320 38 L0 38 Z"/></svg>
+            </div>
+            <div class="package-body">
+              <ul>
+                <li>2 nights at Urban Suites Penang</li>
+                <li>Private return transport from Shah Alam &amp; local transport</li>
+                <li>2 breakfasts, 1 selected halal lunch &amp; 1 group halal dinner</li>
+                <li>Penang Hill return funicular ticket</li>
+                <li>Penang State Museum admission</li>
+                <li>Penang-themed postcard &amp; customised group photo card</li>
+              </ul>
+              <a class="button" href="contact.html?package=lite">Select Lite</a>
+            </div>
           </article>
 
           <article class="package">
-            <h3>Penang Signature</h3>
-            <p class="audience">Suitable for couples, families, and guests wanting a fuller experience.</p>
-            <p class="price">TBD</p>
-            <p class="per">Draft: From RM530 (unit TBD)</p>
-            <ul>
-              <li>2 nights at Urban Suites Penang</li>
-              <li>Private return transport from Shah Alam &amp; local transport</li>
-              <li>2 breakfasts, 2 selected halal lunches &amp; 2 selected halal dinners</li>
-              <li>Penang Hill return funicular ticket &amp; Penang State Museum admission</li>
-              <li>The TOP Penang Window of The TOP admission</li>
-              <li>Penang travel kit (reusable water bottle &amp; tote bag)</li>
-            </ul>
-            <a class="button" href="contact.html?package=signature">Select Signature</a>
+            <div class="package-header">
+              <svg class="package-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 36l17-27 17 27M12 36l12-18 12 18M7 36h34M24 9v27"/></svg>
+              <h3>Penang Signature</h3>
+              <p class="audience">Suitable for couples, families, and guests wanting a fuller experience.</p>
+              <div class="package-price">
+                <p class="price">TBD</p>
+                <p class="per">Draft: From RM530 (unit TBD)</p>
+              </div>
+              <svg class="package-wave" viewBox="0 0 320 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 21 C72 4 132 35 204 17 C252 5 291 9 320 20 L320 38 L0 38 Z"/><path d="M0 29 C78 15 143 38 216 23 C262 14 294 18 320 25 L320 38 L0 38 Z"/></svg>
+            </div>
+            <div class="package-body">
+              <ul>
+                <li>2 nights at Urban Suites Penang</li>
+                <li>Private return transport from Shah Alam &amp; local transport</li>
+                <li>2 breakfasts, 2 selected halal lunches &amp; 2 selected halal dinners</li>
+                <li>Penang Hill return funicular ticket &amp; Penang State Museum admission</li>
+                <li>The TOP Penang Window of The TOP admission</li>
+                <li>Penang travel kit (reusable water bottle &amp; tote bag)</li>
+              </ul>
+              <a class="button" href="contact.html?package=signature">Select Signature</a>
+            </div>
           </article>
         </div>
-        <p class="footnote">Package pricing, inclusions, and departure dates are draft estimates (TBD) and will be confirmed upon enquiry. Accommodation: Urban Suites Penang (1 Lintang Hajjah Rehmah 1, Jelutong; ~RM150/night/unit estimate; check-in 3:00 PM, check-out 9:00–11:00 AM; Qibla direction provided, halal food service unconfirmed).</p>
+        <p class="footnote">Package pricing, inclusions, and departure dates are draft estimates (TBD) and will be confirmed upon enquiry. See accommodation, takaful and transport details below.</p>
       </div>
     </section>
 
@@ -185,43 +232,170 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Travel Essentials</p>
-          <h2 id="travel-essentials-heading">Accommodation Alternatives, Takaful &amp; Transport</h2>
-          <p>Additional planning details for your 3-day Penang trip.</p>
+          <h2 id="travel-essentials-heading">Accommodation, Takaful &amp; Transport</h2>
+          <p>Everything you need to plan your 3-day Penang trip.</p>
         </div>
 
-        <div class="card-grid">
+        <div class="stay-block">
+          <div class="stay-head">
+            <p class="eyebrow">Accommodation</p>
+            <h3 id="accommodation-heading">Where You'll Stay</h3>
+            <p>All packages include 2 nights at our top suggested stay, Urban Suites Penang. The other hotels are optional alternatives.</p>
+          </div>
+          <div class="stay-grid">
+            <article class="card lodging-card is-featured">
+              <div class="card-media">
+                <img src="assets/wm-mosque-state-mosque.webp" alt="View from Urban Suites Penang over Jelutong towards the Penang State Mosque" loading="lazy">
+                <div class="card-header"><span class="status-pill">Serviced Apartment</span><h3>Urban Suites Penang</h3></div>
+                <span class="card-photo-note">Photo: view from Urban Suites</span>
+                <svg class="card-wave" viewBox="0 0 320 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C70 1 128 31 198 14 C248 2 290 8 320 18 L320 32 L0 32 Z"/><path d="M0 24 C82 10 143 34 214 20 C260 11 294 15 320 22 L320 32 L0 32 Z"/></svg>
+              </div>
+              <span class="stay-ribbon">Our Top Pick · Included in every package</span>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="meta-chip"><strong>Estimated cost:</strong> ~RM150 / night per unit</span>
+                  <span class="meta-chip"><strong>Area:</strong> Jelutong · 2.9 km from George Town</span>
+                  <span class="meta-chip"><strong>Check-in / out:</strong> From 3:00 PM / 9:00–11:00 AM</span>
+                </div>
+                <p>Apartment-style units with facilities suited to families and groups, and easy road access to the main attractions around Penang.</p>
+                <details class="card-details"><summary>View more</summary><div class="card-details-body"><h4>Introduction</h4><p>Urban Suites Penang is a serviced-apartment accommodation located in Jelutong, approximately 2.9 km from central George Town. It offers apartment-style units with facilities suitable for families and groups, and provides road access to the main attractions around Penang.</p><h4>Location</h4><p>1, Lintang Hajjah Rehmah 1, Jelutong, 11600 George Town, Penang.</p><h4>Estimated accommodation cost</h4><p>Approximately RM150 per night per unit as a planning estimate. The actual rate depends on travel dates, unit size, number of guests, host and booking platform.</p><h4>Main facilities</h4><ul><li>Rooftop infinity pool, children&#x27;s pool, indoor pool (where available)</li><li>Multi-level gym, sauna and games room</li><li>Playground and barbecue area</li><li>Wi-Fi, kitchen/kitchenette, refrigerator, microwave and washing machine</li><li>Private parking</li></ul><h4>Muslim traveller considerations</h4><p>The kitchen and dining area are useful for preparing simple meals, and Qibla direction is provided. Halal certification of any food service is not confirmed in the available property information. Contact the host before arrival, bring a prayer mat if needed and check nearby halal food options.</p><h4>Check-in / check-out</h4><p>Check-in from 3:00 PM; check-out between 9:00 AM and 11:00 AM. Confirm the exact arrangement with the selected host.</p></div></details>
+                <a class="button card-cta" href="https://maps.app.goo.gl/2too9oJ8Qswtdqy76" target="_blank" rel="noopener noreferrer">Open in Google Maps &rarr;</a>
+              </div>
+            </article>
+
+            <article class="card lodging-card">
+              <div class="card-media">
+                <img src="assets/src-ent-the-top.webp" alt="THE TOP Penang at KOMTAR, close to Cititel Express Penang" loading="lazy">
+                <div class="card-header"><span class="status-pill">City Hotel</span><h3>Cititel Express Penang</h3></div>
+                <span class="card-photo-note">Photo: nearby KOMTAR</span>
+                <svg class="card-wave" viewBox="0 0 320 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C70 1 128 31 198 14 C248 2 290 8 320 18 L320 32 L0 32 Z"/><path d="M0 24 C82 10 143 34 214 20 C260 11 294 15 320 22 L320 32 L0 32 Z"/></svg>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="meta-chip"><strong>Estimated price:</strong> RM143–RM176 / night</span>
+                  <span class="meta-chip"><strong>Area:</strong> 123 Lebuh Noordin, near KOMTAR</span>
+                </div>
+                <p>A practical city hotel close to KOMTAR, shopping areas and George Town attractions.</p>
+                <details class="card-details"><summary>View more</summary><div class="card-details-body"><h4>Short description &amp; location</h4><p>A practical city hotel at 123 Lebuh Noordin, close to KOMTAR, shopping areas and George Town attractions.</p><h4>Estimated price</h4><p>RM143–RM176 per night.</p><h4>Muslim-friendly notes</h4><p>Halal breakfast options are listed by some booking platforms. Confirm current halal status and prayer facilities directly with the hotel.</p></div></details>
+                <a class="button card-cta" href="https://www.google.com/maps/search/?api=1&amp;query=Cititel+Express+Penang" target="_blank" rel="noopener noreferrer">Open in Google Maps &rarr;</a>
+              </div>
+            </article>
+
+            <article class="card lodging-card">
+              <div class="card-media">
+                <img src="assets/src-food-intro.webp" alt="A spread of Penang dishes; Sunway Hotel Georgetown is near the local food areas of New Lane" loading="lazy">
+                <div class="card-header"><span class="status-pill">Mid-range Hotel</span><h3>Sunway Hotel Georgetown</h3></div>
+                <span class="card-photo-note">Photo: local food nearby</span>
+                <svg class="card-wave" viewBox="0 0 320 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C70 1 128 31 198 14 C248 2 290 8 320 18 L320 32 L0 32 Z"/><path d="M0 24 C82 10 143 34 214 20 C260 11 294 15 320 22 L320 32 L0 32 Z"/></svg>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="meta-chip"><strong>Estimated price:</strong> RM180–RM320 / night</span>
+                  <span class="meta-chip"><strong>Area:</strong> New Lane, George Town</span>
+                </div>
+                <p>A mid-range hotel near local food areas and within reach of central George Town.</p>
+                <details class="card-details"><summary>View more</summary><div class="card-details-body"><h4>Short description &amp; location</h4><p>A mid-range hotel on New Lane, near local food areas and within reach of central George Town.</p><h4>Estimated price</h4><p>RM180–RM320 per night.</p><h4>Muslim-friendly notes</h4><p>Convenient access to eateries. Prayer mat, Qibla direction and halal certification should be confirmed before booking.</p></div></details>
+                <a class="button card-cta" href="https://www.google.com/maps/search/?api=1&amp;query=Sunway+Hotel+Georgetown+Penang" target="_blank" rel="noopener noreferrer">Open in Google Maps &rarr;</a>
+              </div>
+            </article>
+
+            <article class="card lodging-card">
+              <div class="card-media">
+                <img src="assets/src-places-chew-jetty.webp" alt="Chew Jetty on the waterfront, near Royale Chulan Penang at Pengkalan Weld" loading="lazy">
+                <div class="card-header"><span class="status-pill">Heritage-style Hotel</span><h3>Royale Chulan Penang</h3></div>
+                <span class="card-photo-note">Photo: nearby Chew Jetty</span>
+                <svg class="card-wave" viewBox="0 0 320 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C70 1 128 31 198 14 C248 2 290 8 320 18 L320 32 L0 32 Z"/><path d="M0 24 C82 10 143 34 214 20 C260 11 294 15 320 22 L320 32 L0 32 Z"/></svg>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="meta-chip"><strong>Estimated price:</strong> RM250–RM450 / night</span>
+                  <span class="meta-chip"><strong>Area:</strong> Pengkalan Weld, waterfront</span>
+                </div>
+                <p>A heritage-style hotel near the waterfront and the Chew Jetty area.</p>
+                <details class="card-details"><summary>View more</summary><div class="card-details-body"><h4>Short description &amp; location</h4><p>A heritage-style hotel at Pengkalan Weld, near the waterfront and Chew Jetty area.</p><h4>Estimated price</h4><p>RM250–RM450 per night.</p><h4>Muslim-friendly notes</h4><p>A useful location for exploring the waterfront. Confirm halal dining arrangements and prayer facilities directly with the hotel.</p></div></details>
+                <a class="button card-cta" href="https://www.google.com/maps/search/?api=1&amp;query=Royale+Chulan+Penang" target="_blank" rel="noopener noreferrer">Open in Google Maps &rarr;</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="essentials-pair">
           <article class="info-card">
-            <h3>Optional Accommodation Alternatives</h3>
-            <p>Alongside Urban Suites Penang, optional hotel alternatives include:</p>
+            <h3 id="takaful">Travel Takaful</h3>
+            <p><strong>Travel with peace of mind.</strong> Enjoy your Penang journey with added protection against unexpected travel situations.</p>
+            <h4>Why travel takaful?</h4>
+            <p>Travel takaful offers Shariah-compliant financial protection to help travellers manage unexpected situations during their journey.</p>
             <ul>
-              <li><strong>Cititel Express Penang</strong> (123 Lebuh Noordin) — RM143–RM176/night</li>
-              <li><strong>Sunway Hotel Georgetown</strong> (New Lane) — RM180–RM320/night</li>
-              <li><strong>Royale Chulan Penang</strong> (Pengkalan Weld) — RM250–RM450/night</li>
+              <li><strong>Medical expenses:</strong> protection for eligible medical expenses.</li>
+              <li><strong>Travel delays:</strong> compensation for eligible travel delays.</li>
+              <li><strong>Baggage protection:</strong> protection against eligible loss or damage.</li>
+              <li><strong>Emergency assistance:</strong> support for eligible medical emergencies.</li>
             </ul>
+            <h4>Recommended travel takaful</h4>
+            <p><a href="https://www.etiqa.com.my/travel/tripcare-360-takaful" target="_blank" rel="noopener noreferrer">Etiqa TripCare 360 Takaful (Domestic Plan)</a>: a travel takaful option for travellers exploring destinations within Malaysia.</p>
+            <p><strong>Why we recommend it:</strong> it provides selected protection for accidental injury, medical expenses, travel delays and baggage-related incidents. Contribution and coverage depend on the selected plan and certificate terms.</p>
           </article>
 
           <article class="info-card">
-            <h3>Travel Takaful Protection</h3>
-            <p>Recommended: <a href="https://www.etiqa.com.my/travel/tripcare-360-takaful" target="_blank" rel="noopener noreferrer">Etiqa TripCare 360 Takaful (Domestic Plan)</a> for Shariah-compliant protection covering:</p>
+            <h3>Getting Around Penang</h3>
+            <p>Penang offers several transportation options for travelling between tourist attractions, heritage sites and recreational destinations. For our Aesthetic Trail programme, a private vehicle (van or bus) and walking are the main transportation methods, as they give the group flexibility to follow the itinerary, manage travel time and visit different destinations conveniently.</p>
             <ul>
-              <li>Eligible medical expenses</li>
-              <li>Eligible travel delays</li>
-              <li>Eligible baggage loss or damage</li>
-              <li>Emergency medical assistance</li>
-            </ul>
-          </article>
-
-          <article class="info-card">
-            <h3>Penang Transportation Options</h3>
-            <p>Getting around Penang during and around the itinerary:</p>
-            <ul>
-              <li><strong>Private Vehicle (Van or Bus):</strong> Main group transport for flexible timing and luggage</li>
-              <li><strong>Walking:</strong> Ideal for nearby George Town heritage streets</li>
-              <li><strong>Rapid Penang Bus:</strong> Affordable public transit across island and mainland</li>
-              <li><strong>Ferry:</strong> Connects Butterworth (mainland) and George Town (Penang Island)</li>
+              <li><strong>Private vehicle (van or bus):</strong> convenient for travelling between destinations, especially for group trips. It allows flexibility in departure times, route planning and carrying personal belongings.</li>
+              <li><strong>Rapid Penang bus:</strong> an affordable public transportation option connecting selected areas, tourist attractions and parts of Penang Island and the mainland.</li>
+              <li><strong>Walking:</strong> ideal for exploring nearby attractions in George Town, such as Little India, street art, Chew Jetty and surrounding heritage streets.</li>
+              <li><strong>Ferry:</strong> provides transportation between Butterworth on the mainland and George Town on Penang Island.</li>
             </ul>
           </article>
         </div>
+
+        <article class="info-card essentials-block" aria-labelledby="transport-days-heading">
+          <h3 id="transport-days-heading">Transportation During Our Itinerary</h3>
+          <div class="transport-days">
+            <div>
+              <h4>Day 1 – George Town Heritage Trail</h4>
+              <table class="data-table compact">
+                <thead><tr><th scope="col">Destination</th><th scope="col">Transportation</th></tr></thead>
+                <tbody>
+                  <tr><td>Shah Alam → Penang</td><td>Private vehicle (van or bus)</td></tr>
+                  <tr><td>Nasi Kandar Deen Mutiara → Penang Malay Gallery</td><td>Private vehicle (van or bus)</td></tr>
+                  <tr><td>Penang Malay Gallery → Little India</td><td>Walking / vehicle, depending on distance</td></tr>
+                  <tr><td>Little India → Masjid Kapitan Keling</td><td>Walking</td></tr>
+                  <tr><td>Masjid Kapitan Keling → Urban Suites Penang</td><td>Private vehicle (van or bus)</td></tr>
+                  <tr><td>Urban Suites → Gani Pasembur</td><td>Private vehicle (van or bus)</td></tr>
+                  <tr><td>Gani Pasembur → Padang Kota Lama</td><td>Walking / vehicle, depending on distance</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <h4>Day 2 – Heritage &amp; Recreational Attractions</h4>
+              <table class="data-table compact">
+                <thead><tr><th scope="col">Destination</th><th scope="col">Transportation</th></tr></thead>
+                <tbody>
+                  <tr><td>Urban Suites → Breakfast location</td><td>Private vehicle (van or bus)</td></tr>
+                  <tr><td>Breakfast location → George Town Street Art</td><td>Walking</td></tr>
+                  <tr><td>George Town Street Art → Chew Jetty</td><td>Walking</td></tr>
+                  <tr><td>Chew Jetty → Lunch location</td><td>Walking / vehicle, depending on distance</td></tr>
+                  <tr><td>George Town → Penang Hill</td><td>Private vehicle (van or bus)</td></tr>
+                  <tr><td>Penang Hill → Habib Mosque</td><td>Private vehicle (van or bus)</td></tr>
+                  <tr><td>Habib Mosque → Accommodation</td><td>Private vehicle (van or bus)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <h4>Day 3 – Heritage &amp; Local Shopping</h4>
+              <table class="data-table compact">
+                <thead><tr><th scope="col">Destination</th><th scope="col">Transportation</th></tr></thead>
+                <tbody>
+                  <tr><td>Urban Suites → Breakfast location</td><td>Walking / vehicle, depending on distance</td></tr>
+                  <tr><td>Breakfast → Muntri Street &amp; Maze Market</td><td>Walking</td></tr>
+                  <tr><td>Muntri Street → Penang State Museum</td><td>Walking / vehicle, depending on distance</td></tr>
+                  <tr><td>Penang State Museum → Jeruk Pak Ali</td><td>Private vehicle (van or bus)</td></tr>
+                  <tr><td>Jeruk Pak Ali → Shah Alam</td><td>Private vehicle (van or bus)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
   </main>
@@ -233,7 +407,7 @@
         <p>Heritage · Culture · Experience</p>
       </div>
       <div class="footer-links"><h2>Quick Links</h2><a href="index.html">Home</a><a href="about.html">About Us</a><a href="index.html#home-explore-title">Explore Penang</a><a href="itinerary.html">Itinerary</a></div>
-      <div class="footer-links"><h2>Support</h2><a href="index.html#home-muslim-title">Travel Essentials</a><a href="contact.html">Contact Us</a></div>
+      <div class="footer-links"><h2>Support</h2><a href="index.html#home-muslim-title">Travel Essentials</a><a href="contact.html">Contact Us</a><a href="https://wa.me/601112260564" target="_blank" rel="noopener noreferrer">WhatsApp: 011-12260564</a></div>
       <div class="footer-social"><h2>Follow Us</h2><div class="social-icons" aria-label="Social accounts pending">
         <span class="social-icon" role="img" aria-label="Instagram profile pending" title="Instagram profile pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
         <span class="social-icon" role="img" aria-label="Facebook profile pending" title="Facebook profile pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14 7h-2c-1 0-1.5.7-1.5 1.8V18m-2.3-6h6" stroke-width="2"/></svg></span>

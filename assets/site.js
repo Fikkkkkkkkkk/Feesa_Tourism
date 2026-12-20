@@ -82,3 +82,238 @@ if (enquiryForm) {
     }, 300);
   });
 }
+const detailPanels = document.querySelectorAll(".card .card-details");
+if (detailPanels.length && typeof HTMLDialogElement === "function") {
+  const dialog = document.createElement("dialog");
+  dialog.className = "detail-dialog";
+  dialog.setAttribute("aria-labelledby", "detail-dialog-title");
+  dialog.innerHTML =
+    '<div class="detail-dialog-media"><img alt=""><div class="detail-dialog-header">' +
+    '<span class="status-pill"></span><h2 id="detail-dialog-title"></h2></div></div>' +
+    '<button type="button" class="detail-dialog-close" aria-label="Close details">×</button>' +
+    '<div class="detail-dialog-body"></div>';
+  document.body.appendChild(dialog);
+  const img = dialog.querySelector("img");
+  const pill = dialog.querySelector(".status-pill");
+  const title = dialog.querySelector("h2");
+  const body = dialog.querySelector(".detail-dialog-body");
+  let opener = null;
+
+  const openFor = (card, summary) => {
+    const cardImg = card.querySelector(".card-media img");
+    img.src = cardImg ? cardImg.currentSrc || cardImg.src : "";
+    img.alt = cardImg ? cardImg.alt : "";
+    img.hidden = !cardImg;
+    const cardPill = card.querySelector(".status-pill");
+    pill.textContent = cardPill ? cardPill.textContent : "";
+    pill.hidden = !cardPill;
+    title.textContent = card.querySelector("h3").textContent;
+    body.replaceChildren();
+    const meta = card.querySelector(".card-meta");
+    if (meta) body.appendChild(meta.cloneNode(true));
+    const intro = card.querySelector(".card-body > p");
+    if (intro) body.appendChild(intro.cloneNode(true)).className = "detail-dialog-intro";
+    const facts = card.querySelector(".card-details-body");
+    if (facts) body.appendChild(facts.cloneNode(true));
+    const cta = card.querySelector(".card-cta");
+    if (cta) body.appendChild(cta.cloneNode(true)).classList.replace("card-cta", "detail-dialog-cta");
+    opener = summary;
+    dialog.showModal();
+    body.scrollTop = 0;
+    dialog.querySelector(".detail-dialog-close").focus();
+  };
+
+  detailPanels.forEach(panel => {
+    const summary = panel.querySelector("summary");
+    summary.setAttribute("aria-haspopup", "dialog");
+    summary.addEventListener("click", event => {
+      event.preventDefault();
+      openFor(panel.closest(".card"), summary);
+    });
+  });
+  dialog.querySelector(".detail-dialog-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    if (opener) opener.focus();
+  });
+}
+document.addEventListener("contextmenu", event => {
+  if (event.target.closest(".protected-img, .chart-open, .zoom-stage")) event.preventDefault();
+});
+document.addEventListener("dragstart", event => {
+  if (event.target.closest(".protected-img, .chart-open, .zoom-stage")) event.preventDefault();
+});
+const zoomTriggers = document.querySelectorAll("[data-zoom-target]");
+if (zoomTriggers.length && typeof HTMLDialogElement === "function") {
+  const viewer = document.createElement("dialog");
+  viewer.className = "zoom-viewer";
+  viewer.setAttribute("aria-labelledby", "zoom-viewer-title");
+  viewer.innerHTML =
+    '<div class="zoom-toolbar"><h2 id="zoom-viewer-title" class="zoom-title">Organisation chart</h2>' +
+    '<div class="zoom-controls">' +
+    '<button type="button" data-zoom="out" aria-label="Zoom out">−</button>' +
+    '<output class="zoom-level" aria-live="polite">100%</output>' +
+    '<button type="button" data-zoom="in" aria-label="Zoom in">+</button>' +
+    '<button type="button" data-zoom="reset">Reset</button>' +
+    '<button type="button" data-zoom="close" aria-label="Close full screen view">×</button>' +
+    '</div></div>' +
+    '<div class="zoom-stage" tabindex="0" aria-label="Chart view. Use plus and minus to zoom and arrow keys to move.">' +
+    '<img class="protected-img" draggable="false" alt=""></div>' +
+    '<p class="zoom-help">Scroll, pinch or use + / − to zoom · drag to move · double-click to zoom in</p>';
+  document.body.appendChild(viewer);
+  const stage = viewer.querySelector(".zoom-stage");
+  const img = stage.querySelector("img");
+  const level = viewer.querySelector(".zoom-level");
+  const MIN = 1, MAX = 5;
+  let scale = 1, x = 0, y = 0, opener = null;
+  const pointers = new Map();
+  let pinchStart = null;
+
+  const clamp = () => {
+    const maxX = Math.max(0, (img.offsetWidth * scale - stage.clientWidth) / 2);
+    const maxY = Math.max(0, (img.offsetHeight * scale - stage.clientHeight) / 2);
+    x = Math.min(maxX, Math.max(-maxX, x));
+    y = Math.min(maxY, Math.max(-maxY, y));
+  };
+  const render = () => {
+    clamp();
+    img.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+    level.textContent = Math.round(scale * 100) + "%";
+  };
+  // Zoom keeping the point (px, py), relative to the stage centre, in place.
+  const zoomTo = (next, px = 0, py = 0) => {
+    next = Math.min(MAX, Math.max(MIN, next));
+    x = px - (px - x) * (next / scale);
+    y = py - (py - y) * (next / scale);
+    scale = next;
+    if (scale === MIN) { x = 0; y = 0; }
+    render();
+  };
+  const fromCentre = event => {
+    const r = stage.getBoundingClientRect();
+    return [event.clientX - r.left - r.width / 2, event.clientY - r.top - r.height / 2];
+  };
+
+  zoomTriggers.forEach(trigger => trigger.addEventListener("click", () => {
+    const source = document.getElementById(trigger.dataset.zoomTarget);
+    img.src = source.currentSrc || source.src;
+    img.alt = source.alt;
+    opener = trigger;
+    scale = 1; x = 0; y = 0;
+    viewer.showModal();
+    render();
+    stage.focus();
+  }));
+  viewer.querySelector(".zoom-controls").addEventListener("click", event => {
+    const action = event.target.closest("button")?.dataset.zoom;
+    if (action === "in") zoomTo(scale * 1.4);
+    if (action === "out") zoomTo(scale / 1.4);
+    if (action === "reset") zoomTo(1);
+    if (action === "close") viewer.close();
+  });
+  viewer.addEventListener("close", () => { if (opener) opener.focus(); });
+  stage.addEventListener("wheel", event => {
+    event.preventDefault();
+    zoomTo(scale * Math.exp(-event.deltaY * 0.0015), ...fromCentre(event));
+  }, { passive: false });
+  stage.addEventListener("dblclick", event => {
+    zoomTo(scale < 2 ? 2.5 : 1, ...fromCentre(event));
+  });
+  stage.addEventListener("pointerdown", event => {
+    stage.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId, [event.clientX, event.clientY]);
+    stage.classList.add("is-dragging");
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      pinchStart = { dist: Math.hypot(a[0] - b[0], a[1] - b[1]), scale };
+    }
+  });
+  stage.addEventListener("pointermove", event => {
+    const prev = pointers.get(event.pointerId);
+    if (!prev) return;
+    pointers.set(event.pointerId, [event.clientX, event.clientY]);
+    if (pointers.size === 2 && pinchStart) {
+      const [a, b] = [...pointers.values()];
+      const r = stage.getBoundingClientRect();
+      const mx = (a[0] + b[0]) / 2 - r.left - r.width / 2;
+      const my = (a[1] + b[1]) / 2 - r.top - r.height / 2;
+      zoomTo(pinchStart.scale * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinchStart.dist, mx, my);
+    } else if (pointers.size === 1) {
+      x += event.clientX - prev[0];
+      y += event.clientY - prev[1];
+      render();
+    }
+  });
+  const release = event => {
+    pointers.delete(event.pointerId);
+    if (pointers.size < 2) pinchStart = null;
+    if (!pointers.size) stage.classList.remove("is-dragging");
+  };
+  stage.addEventListener("pointerup", release);
+  stage.addEventListener("pointercancel", release);
+  viewer.addEventListener("keydown", event => {
+    const step = 60;
+    const keys = {
+      "+": () => zoomTo(scale * 1.4), "=": () => zoomTo(scale * 1.4),
+      "-": () => zoomTo(scale / 1.4), "0": () => zoomTo(1),
+      ArrowLeft: () => { x += step; render(); }, ArrowRight: () => { x -= step; render(); },
+      ArrowUp: () => { y += step; render(); }, ArrowDown: () => { y -= step; render(); }
+    };
+    if (keys[event.key] && !event.target.closest("button")) { event.preventDefault(); keys[event.key](); }
+  });
+  window.addEventListener("resize", () => { if (viewer.open) render(); });
+}
+const youtubeId = value => {
+  const text = (value || "").trim();
+  if (/^[\w-]{11}$/.test(text)) return text;
+  try {
+    const url = new URL(text);
+    if (url.hostname.endsWith("youtu.be")) return url.pathname.slice(1, 12);
+    if (url.searchParams.get("v")) return url.searchParams.get("v");
+    const match = url.pathname.match(/\/(?:embed|shorts|live)\/([\w-]{11})/);
+    return match ? match[1] : "";
+  } catch {
+    return "";
+  }
+};
+const videoButtons = [...document.querySelectorAll("[data-youtube]")].filter(button => {
+  const id = youtubeId(button.dataset.youtube);
+  if (!/^[\w-]{11}$/.test(id)) return false;
+  button.dataset.videoId = id;
+  button.dataset.vertical = String(/\/shorts\//.test(button.dataset.youtube));
+  button.hidden = false;
+  return true;
+});
+if (videoButtons.length && typeof HTMLDialogElement === "function") {
+  const player = document.createElement("dialog");
+  player.className = "video-dialog";
+  player.setAttribute("aria-label", "Video player");
+  player.innerHTML =
+    '<button type="button" class="video-dialog-close" aria-label="Close video">×</button>' +
+    '<div class="video-frame"></div>';
+  document.body.appendChild(player);
+  const frame = player.querySelector(".video-frame");
+  let opener = null;
+  videoButtons.forEach(button => button.addEventListener("click", () => {
+    const iframe = document.createElement("iframe");
+    // Privacy-enhanced embed; nothing loads from YouTube until the visitor presses play.
+    iframe.src = "https://www.youtube-nocookie.com/embed/" + button.dataset.videoId +
+      "?autoplay=1&rel=0&playsinline=1";
+    iframe.title = button.dataset.videoTitle || "Video";
+    iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.classList.toggle("is-vertical", button.dataset.vertical === "true");
+    frame.replaceChildren(iframe);
+    opener = button;
+    player.showModal();
+  }));
+  player.querySelector(".video-dialog-close").addEventListener("click", () => player.close());
+  player.addEventListener("click", event => { if (event.target === player) player.close(); });
+  player.addEventListener("close", () => {
+    frame.replaceChildren(); // stops playback
+    if (opener) opener.focus();
+  });
+}

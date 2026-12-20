@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=fefc3115161b">
-  <script src="assets/site.js" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=5a67293ed769">
+  <script src="assets/site.js?v=02828aecb6d5" defer></script>
 </head>
 <body class="home-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +40,7 @@
 
   <main id="main">
     <section class="home-hero" aria-labelledby="home-title">
-      <img class="home-hero-image" src="assets/george-town-hero.png" alt="Artistic depiction of a George Town heritage street">
+      <img class="home-hero-image" src="assets/george-town-hero.webp" fetchpriority="high" alt="Artistic depiction of a George Town heritage street">
       <div class="home-hero-shade" aria-hidden="true"></div>
       <div class="wrap home-hero-inner">
         <div class="home-hero-copy">
@@ -48,9 +48,12 @@
           <p class="home-hero-subtitle">From Historical Heritage to Modernisation</p>
           <p class="home-hero-description">Discover the beauty of Penang through its rich culture, delicious cuisine and timeless charm.</p>
           <div class="hero-actions">
+            <!-- Hero video: paste the YouTube link into data-youtube. Hidden until a valid link is set. -->
+            <button type="button" class="hero-play" data-youtube="https://youtu.be/zl8-3mQMlyA" data-video-title="Penang Aesthetic Trail video" aria-label="Play video" title="Play video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5v14l11-7z" fill="currentColor"/></svg></button>
             <a class="button home-primary" href="#home-explore-title">Explore Penang</a>
-            <a class="button outline" href="#featured-itinerary">View Itinerary</a>
+            <a class="button outline" href="itinerary.html">View Itinerary</a>
           </div>
+          <p class="home-hero-facts"><span>3 days</span><span>2 nights</span><span>Departs from Shah Alam</span><span>From RM350 per person</span></p>
         </div>
         <div class="muslim-badge" aria-label="Muslim-friendly travel">
           <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 27h26M6 27V16h20v11M10 16c0-4 3-7 6-8 3 1 6 4 6 8M16 8V4M11 27v-6a5 5 0 0 1 10 0v6M5 15V8m22 7V8M4 8h3m18 0h3"/></svg>
@@ -62,12 +65,17 @@
     <section class="home-about" aria-labelledby="home-about-title">
       <div class="wrap home-about-grid">
         <div class="home-about-copy">
-          <p class="eyebrow">About Us</p>
-          <h2 id="home-about-title">Aesthetic Travel &amp; Tours</h2>
-          <p>We are the Penang Aesthetic Trail team at Aesthetic Travel &amp; Tours, promoting heritage tourism, cultural exploration, and Muslim-friendly travel experiences across Penang.</p>
-          <a class="button" href="about.html">Learn More</a>
+          <p class="eyebrow">About Our Journey</p>
+          <h2 id="home-about-title">Discover Penang Like Never Before</h2>
+          <p>A 3-day curated travel experience that blends heritage, culture and modern attractions, with Muslim-friendly facilities throughout.</p>
+          <p>Planned by Aesthetic Travel &amp; Tours, the trail takes you from historical landmarks to modern destinations, with prayer stops, halal dining and transport arranged along the way.</p>
+          <div class="home-about-actions">
+            <a class="button" href="about.html">Learn More</a>
+            <!-- About video: paste the YouTube link into data-youtube. Hidden until a valid link is set. -->
+            <button type="button" class="about-play" data-youtube="" data-video-title="About our journey video" hidden><span class="about-play-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5v14l11-7z" fill="currentColor"/></svg></span><span>Watch Video</span></button>
+          </div>
         </div>
-        <div class="home-about-art"><img src="assets/Colonial Church Under Palm-Lined Skies.svg" alt="Sketch style illustration of a heritage building and palm trees"></div>
+        <div class="home-about-art"><img src="assets/heritage-church-sketch.webp" loading="lazy" alt="Sketch style illustration of a heritage building and palm trees"></div>
       </div>
     </section>
 
@@ -75,15 +83,15 @@
       <div class="wrap">
         <div class="section-head"><h2 id="home-explore-title">Explore Penang Your Way</h2><p>Six experiences. One unforgettable destination.</p></div>
         <div class="tiles home-tiles">
-          <a class="tile" href="food-flavours.html"><img src="assets/penang-food-spread.png" alt="Artistic depiction of Penang dishes" loading="lazy" onerror="this.remove()"><div class="tile-copy"><svg class="tile-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h22c-1 6-5 9-11 9S6 23 5 17ZM8 13h16M11 10c-2-2 0-4 1-5m6 5c-2-2 0-4 1-5"/></svg><h3>Food &amp; Flavours</h3></div></a>
-          <a class="tile" href="culture-traditions.html"><img src="assets/penang-malay-gallery.jpg" alt="Penang Malay Gallery" loading="lazy"><div class="tile-copy"><svg class="tile-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="3"/><path d="M16 13c-6-11-11-2-5 2-8-2-9 7-1 7-4 7 5 10 7 2 3 8 11 4 7-2 8 0 7-9-1-7 6-4 1-13-5-2"/></svg><h3>Culture &amp; Traditions</h3></div></a>
-          <a class="tile" href="entertainment-recreation.html"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Penang_Hill_funicular_railway.jpg/960px-Penang_Hill_funicular_railway.jpg" alt="Penang Hill funicular railway" title="Photo: HundenvonPenang, CC BY-SA 4.0" loading="lazy" onerror="this.remove()"><div class="tile-copy"><svg class="tile-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h26M16 7v5M8 12h16v12H8zM11 24l-2 4m12-4 2 4M11 17h10M12 20h2m4 0h2"/></svg><h3>Entertainment &amp; Recreation</h3></div></a>
-          <a class="tile" href="places-to-explore.html"><img src="assets/penang-state-museum.jpg" alt="Penang State Museum" loading="lazy"><div class="tile-copy"><svg class="tile-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28s9-9 9-16a9 9 0 1 0-18 0c0 7 9 16 9 16Z"/><circle cx="16" cy="12" r="3"/></svg><h3>Places to Explore</h3></div></a>
-          <a class="tile" href="history-heritage.html"><img src="assets/fort-cornwallis.jpg" alt="Fort Cornwallis entrance" loading="lazy"><div class="tile-copy"><svg class="tile-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 27h26M6 27V11l10-6 10 6v16M11 27v-9h10v9M9 13h14M12 13v5m8-5v5"/></svg><h3>History &amp; Heritage</h3></div></a>
-          <a class="tile" href="mosques-islamic-heritage.html"><img src="https://upload.wikimedia.org/wikipedia/commons/a/ac/Kapitan_Keling_Mosque.jpg" alt="Kapitan Keling Mosque in George Town" title="Photo: Mohammed Al-Naser, CC BY 2.0" loading="lazy" onerror="this.remove()"><div class="tile-copy"><svg class="tile-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 27h26M6 27V16h20v11M10 16c0-4 3-7 6-8 3 1 6 4 6 8M16 8V4M12 27v-7h8v7"/></svg><h3>Mosques &amp; Islamic Heritage</h3></div></a>
+          <a class="tile" href="food-flavours.html"><img src="assets/src-food-intro.webp" alt="A spread of Penang dishes on the table" loading="lazy"><div class="tile-copy"><svg class="tile-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h22c-1 6-5 9-11 9S6 23 5 17ZM8 13h16M11 10c-2-2 0-4 1-5m6 5c-2-2 0-4 1-5"/></svg><h3>Food &amp; Flavours</h3><p>Nasi kandar, pasembur &amp; local favourites</p></div></a>
+          <a class="tile" href="culture-traditions.html"><img src="assets/src-culture-intro.webp" alt="Colourful heritage shophouses with red lanterns in George Town" loading="lazy"><div class="tile-copy"><svg class="tile-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="3"/><path d="M16 13c-6-11-11-2-5 2-8-2-9 7-1 7-4 7 5 10 7 2 3 8 11 4 7-2 8 0 7-9-1-7 6-4 1-13-5-2"/></svg><h3>Culture &amp; Traditions</h3><p>Peranakan, Chinese &amp; Indian heritage</p></div></a>
+          <a class="tile" href="entertainment-recreation.html"><img src="assets/src-ent-intro.webp" alt="Fireworks over THE TOP Penang at KOMTAR" loading="lazy"><div class="tile-copy"><svg class="tile-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h26M16 7v5M8 12h16v12H8zM11 24l-2 4m12-4 2 4M11 17h10M12 20h2m4 0h2"/></svg><h3>Entertainment &amp; Recreation</h3><p>Esplanade, Escape, THE TOP &amp; more</p></div></a>
+          <a class="tile" href="places-to-explore.html"><img src="assets/src-places-intro.webp" alt="Colourful umbrellas hanging over a George Town street" loading="lazy"><div class="tile-copy"><svg class="tile-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28s9-9 9-16a9 9 0 1 0-18 0c0 7 9 16 9 16Z"/><circle cx="16" cy="12" r="3"/></svg><h3>Places to Explore</h3><p>Street art, Penang Hill &amp; nature parks</p></div></a>
+          <a class="tile" href="history-heritage.html"><img src="assets/src-history-intro.webp" alt="Gallery corridor with exhibits inside a Penang museum" loading="lazy"><div class="tile-copy"><svg class="tile-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 27h26M6 27V11l10-6 10 6v16M11 27v-9h10v9M9 13h14M12 13v5m8-5v5"/></svg><h3>History &amp; Heritage</h3><p>Museums, forts &amp; heritage landmarks</p></div></a>
+          <a class="tile" href="mosques-islamic-heritage.html"><img src="assets/src-mosque-intro.webp" alt="Ornate dome ceiling inside a Penang mosque" loading="lazy"><div class="tile-copy"><svg class="tile-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 27h26M6 27V16h20v11M10 16c0-4 3-7 6-8 3 1 6 4 6 8M16 8V4M12 27v-7h8v7"/></svg><h3>Mosques &amp; Islamic Heritage</h3><p>Historic mosques &amp; Islamic heritage sites</p></div></a>
         </div>
         <div class="home-itinerary" id="featured-itinerary">
-          <div class="home-itinerary-copy"><h3>Featured Itinerary</h3><p>Your 3-Day Penang Adventure</p><a class="button itinerary-button" href="itinerary.html">View Itinerary</a></div>
+          <div class="home-itinerary-copy"><h3>Featured Itinerary</h3><p>Your 3-Day Penang Adventure · 3 packages from RM350</p><p class="home-itinerary-stops">Little India · Kapitan Keling Mosque · Chew Jetty · Penang Hill · Street Art</p><a class="button itinerary-button" href="itinerary.html">View Itinerary</a></div>
           <img src="assets/featured-itinerary-homepage.jpg" alt="Penang mosque and minaret" loading="lazy">
         </div>
       </div>
@@ -91,15 +99,15 @@
 
     <section class="home-muslim" aria-labelledby="home-muslim-title">
       <div class="wrap home-muslim-grid">
-        <div class="home-muslim-visual"><img class="home-muslim-photo" src="https://upload.wikimedia.org/wikipedia/commons/a/ac/Kapitan_Keling_Mosque.jpg" alt="Kapitan Keling Mosque in Penang" title="Photo: Mohammed Al-Naser, CC BY 2.0" loading="lazy" onerror="this.remove()"></div>
+        <div class="home-muslim-visual"><img class="home-muslim-photo" src="assets/src-mosque-kapitan-keling.webp" alt="White domes and arches of Masjid Kapitan Keling in George Town" loading="lazy"></div>
         <div class="home-muslim-body">
           <h2 id="home-muslim-title">Muslim-Friendly Travel</h2>
           <p>Travel with ease and peace of mind.</p>
           <div class="home-muslim-points">
-            <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 24h22M7 24c0-7 4-12 9-12s9 5 9 12M12 11l2-5m6 5-2-5"/></svg><span>Halal Food Options</span></div>
-            <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 27h24M8 27V15h16v12M12 15c0-4 2-7 4-8 2 1 4 4 4 8M13 27v-7h6v7"/></svg><span>Prayer Planning</span></div>
-            <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M16 3 27 8v8c0 7-4 10-11 13C9 26 5 23 5 16V8zM11 17l4 4 7-9"/></svg><span>Takaful Options</span></div>
-            <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="16" cy="17" r="10"/><path d="M16 17V10m0 7 5 3M12 3h8"/></svg><span>Travel Tips</span></div>
+            <a href="food-flavours.html"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 24h22M7 24c0-7 4-12 9-12s9 5 9 12M12 11l2-5m6 5-2-5"/></svg><span>Halal Food Options</span><small>Muslim-owned &amp; halal-certified eateries on the trail</small></a>
+            <a href="itinerary.html#schedule-heading"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 27h24M8 27V15h16v12M12 15c0-4 2-7 4-8 2 1 4 4 4 8M13 27v-7h6v7"/></svg><span>Prayer Planning</span><small>Jama' prayer stops at mosques every day</small></a>
+            <a href="itinerary.html#takaful"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M16 3 27 8v8c0 7-4 10-11 13C9 26 5 23 5 16V8zM11 17l4 4 7-9"/></svg><span>Takaful Options</span><small>Etiqa TripCare 360 Takaful (Domestic Plan)</small></a>
+            <a href="mosques-islamic-heritage.html"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="16" cy="17" r="10"/><path d="M16 17V10m0 7 5 3M12 3h8"/></svg><span>Travel Tips</span><small>Mosque dress code &amp; visitor etiquette</small></a>
           </div>
         </div>
       </div>
@@ -113,7 +121,7 @@
         <p>Heritage · Culture · Experience</p>
       </div>
       <div class="footer-links"><h2>Quick Links</h2><a href="index.html">Home</a><a href="about.html">About Us</a><a href="#home-explore-title">Explore Penang</a><a href="itinerary.html">Itinerary</a></div>
-      <div class="footer-links"><h2>Support</h2><a href="#home-muslim-title">Travel Essentials</a><a href="contact.html">Contact Us</a></div>
+      <div class="footer-links"><h2>Support</h2><a href="#home-muslim-title">Travel Essentials</a><a href="contact.html">Contact Us</a><a href="https://wa.me/601112260564" target="_blank" rel="noopener noreferrer">WhatsApp: 011-12260564</a></div>
       <div class="footer-social"><h2>Follow Us</h2><div class="social-icons" aria-label="Social accounts pending">
         <span class="social-icon" role="img" aria-label="Instagram profile pending" title="Instagram profile pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
         <span class="social-icon" role="img" aria-label="Facebook profile pending" title="Facebook profile pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14 7h-2c-1 0-1.5.7-1.5 1.8V18m-2.3-6h6" stroke-width="2"/></svg></span>
