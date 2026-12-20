@@ -13,14 +13,15 @@ Static tourism website for **Aesthetic Travel & Tours**, promoting a 3-day herit
 
 - Plain HTML pages, one shared stylesheet `assets/site.css`, one shared script `assets/site.js` (vanilla JS). No build step, no package manager, no framework.
 - Fonts: Playfair Display (headings) and DM Sans (body) from Google Fonts.
-- Every page repeats the same header (with the "Explore Penang" dropdown) and footer. A change to either must be made on **all** pages.
+- Every page repeats the same header (with the "Explore Penang" dropdown and a "Travel Essentials" link) and footer. A change to either must be made on **all** pages.
 
 | File | Page |
 |---|---|
 | `index.html` | Homepage (landing page) |
 | `about.html` | About the agency: vision, mission, services |
 | `contact.html` | Contact details and enquiry form (opens the visitor's email app) |
-| `itinerary.html` | 3-day itinerary, the three packages, accommodation, takaful, transport |
+| `itinerary.html` | 3-day itinerary and the three packages, with a link to Travel Essentials |
+| `travel-essentials.html` | Accommodation (the four hotel cards), transportation and travel takaful, moved here from the itinerary |
 | `food-flavours.html`, `culture-traditions.html`, `entertainment-recreation.html`, `places-to-explore.html`, `history-heritage.html`, `mosques-islamic-heritage.html` | The six "Explore Penang" pages |
 
 ## Source of truth for content
@@ -47,11 +48,11 @@ Phone/WhatsApp `011-12260564` is confirmed from the PDF.
 
 ## Images
 
-- Photos come from the source PDF. They are saved as `assets/src-<section>-<item>.webp` (each section's intro photo is `src-<section>-intro.webp`, used for the page banner, the intro image and the homepage tile). The route maps are `itinerary-day-N-map.webp` and the org chart is `organization-chart.webp`. Rumah P. Ramlee (`rumah-p-ramlee.jpg`) and the other History photos already matched the PDF and docx. When the PDF changes, re-extract its images with `pypdf` (`page.images`).
+- Photos come from the source PDF. They are saved as `assets/src-<section>-<item>.webp` (each section's intro photo is `src-<section>-intro.webp`, used for the page banner, the intro image and the homepage tile). The route maps are `itinerary-day-N-map.webp` and the org chart is rendered from the user's vector chart PDF `organization-chart-source.pdf` (git-ignored) with `pypdfium2`: `organization-chart.webp` (778×1100, on the page) and `organization-chart-full.webp` (1697×2400, used by the zoom viewer via `data-zoom-src`). Rumah P. Ramlee (`rumah-p-ramlee.jpg`) and the other History photos already matched the PDF and docx. When the PDF changes, re-extract its images with `pypdf` (`page.images`).
 - Each Explore page has 6 venue cards. Venues not in the PDF were researched online and use free-licensed Wikimedia Commons photos saved as `assets/wm-<section>-<item>.webp`. Photo credits are not shown on the pages (the user's choice); the source files and licences are listed in the session history, not on the site. Their halal pills say "Check halal status" because no certificate was found.
-- Every venue card shows a short summary plus a `<details class="card-details">` "More details" panel (`site.js` opens its contents in a pop-up `<dialog class="detail-dialog">` instead of expanding it; without JS it still expands in place) holding all remaining PDF facts. Nothing from the PDF should be left out; put new facts there rather than lengthening the card summary.
+- Explore page venue cards show only the chips, status pill, summary and Google Maps button: the user removed their "More details" sections (Dec 2026), so PDF facts beyond those are not on those pages. Only the accommodation cards on `travel-essentials.html` keep a `<details class="card-details">` "View more", which `site.js` opens as a pop-up `<dialog class="detail-dialog">`, turning each `<h4>` section into an icon card (`.fact-grid` / `.fact`). Do not repeat there what the chips or summary already say.
 - The org chart on `about.html` has no link to the image file: it opens a full-screen zoom viewer (`[data-zoom-target]` in `site.js`), and right-click/drag are blocked on `.protected-img`. This only deters casual saving.
-- Itinerary accommodation uses `.lodging-card` cards (not `.stay-card`, an old unused class with clashing rules). Urban Suites is the featured card. No hotel photos exist in the sources, so the cards show nearby landmarks labelled "Photo: nearby …".
+- Accommodation (on `travel-essentials.html`) uses `.lodging-card` cards (not `.stay-card`, an old unused class with clashing rules). Urban Suites is the featured card and uses the user-supplied photo `assets/urban-suites-penang-exterior.webp` (the earlier collage `urban-suites-penang.webp` is kept but unused). The three alternative hotels use user-supplied photos: `assets/cititel-express-penang.webp`, `assets/sunway-hotel-georgetown.webp` and `assets/royale-chulan-penang.webp`. All four hotel pop-ups follow the same layout (Location, Price note, Facilities as a `.facility-icons` grid, Muslim traveller considerations), with addresses, facilities and check-in times taken from each hotel's official website. Each lodging card has a "Hotel Website" button (`.hotel-site-link`) beside "Google Maps" inside `.card-cta-group`.
 - Food prices for Hameediyah and Restoran Kapitan are the user-approved estimates, marked "(est.)".
 - Homepage videos: `.hero-play` (icon only, before "Explore Penang") and `.about-play` (beside "Learn More") take a YouTube link in `data-youtube`. Each stays hidden until a valid link is set; `site.js` plays it in a pop-up via youtube-nocookie.com, loaded only on click.
 - Keep all images local in `assets/`. Do not hotlink external images (they fail offline and left blank tiles before).

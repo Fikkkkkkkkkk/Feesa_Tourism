@@ -82,7 +82,7 @@ if (enquiryForm) {
     }, 300);
   });
 }
-const detailPanels = document.querySelectorAll(".card .card-details");
+const detailPanels = document.querySelectorAll(".lodging-card .card-details");
 if (detailPanels.length && typeof HTMLDialogElement === "function") {
   const dialog = document.createElement("dialog");
   dialog.className = "detail-dialog";
@@ -99,6 +99,48 @@ if (detailPanels.length && typeof HTMLDialogElement === "function") {
   const body = dialog.querySelector(".detail-dialog-body");
   let opener = null;
 
+  const factIcons = [
+    [/dish|menu/i, '<path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1.5-3 4-3 7h3v11"/>'],
+    [/price|fee|ticket|cost/i, '<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3ZM14 4v16" transform="translate(0 0)"/>'],
+    [/hour|days|closed|closure|check-in/i, '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
+    [/location|getting there/i, '<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/>'],
+    [/halal|status/i, '<path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6Z"/><path d="m9 12 2 2 4-4"/>'],
+    [/itinerary/i, '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>'],
+    [/prayer|islamic|muslim|etiquette|dress/i, '<path d="M15.5 4.5a7.5 7.5 0 1 0 4 13.8A8 8 0 0 1 15.5 4.5Z"/><path d="m17.5 8 .6 1.6 1.7.1-1.3 1.1.4 1.7-1.4-.9-1.4.9.4-1.7-1.3-1.1 1.7-.1Z"/>'],
+    [/history|background|origin|built|about|introduction/i, '<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2ZM4 20a2 2 0 0 0 2 2h13v-4"/>'],
+    [/facilit/i, '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/>'],
+    [/suitable/i, '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M17 14a6 6 0 0 1 4 6"/>'],
+    [/tip|note|good to know|reminder/i, '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3Z"/>'],
+    [/./, '<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/>']
+  ];
+  const factCards = details => {
+    const grid = document.createElement("div");
+    grid.className = "fact-grid";
+    let current = null;
+    [...details.childNodes].forEach(node => {
+      if (node.nodeName === "H4") {
+        current = document.createElement("section");
+        current.className = "fact";
+        const path = factIcons.find(([test]) => test.test(node.textContent))[1];
+        current.innerHTML = '<span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + path + "</svg></span>";
+        const box = document.createElement("div");
+        box.className = "fact-text";
+        box.appendChild(node.cloneNode(true));
+        current.appendChild(box);
+        grid.appendChild(current);
+      } else if (current) {
+        current.querySelector(".fact-text").appendChild(node.cloneNode(true));
+      }
+    });
+    grid.querySelectorAll(".fact").forEach(fact => {
+      const long = fact.querySelector("ul, ol, .facility-icons") || fact.textContent.length > 150;
+      fact.classList.toggle("is-wide", Boolean(long));
+    });
+    const narrow = grid.querySelectorAll(".fact:not(.is-wide)");
+    if (narrow.length % 2) narrow[narrow.length - 1].classList.add("is-wide");
+    return grid.children.length ? grid : details;
+  };
+
   const openFor = (card, summary) => {
     const cardImg = card.querySelector(".card-media img");
     img.src = cardImg ? cardImg.currentSrc || cardImg.src : "";
@@ -114,7 +156,7 @@ if (detailPanels.length && typeof HTMLDialogElement === "function") {
     const intro = card.querySelector(".card-body > p");
     if (intro) body.appendChild(intro.cloneNode(true)).className = "detail-dialog-intro";
     const facts = card.querySelector(".card-details-body");
-    if (facts) body.appendChild(facts.cloneNode(true));
+    if (facts) body.appendChild(factCards(facts.cloneNode(true)));
     const cta = card.querySelector(".card-cta");
     if (cta) body.appendChild(cta.cloneNode(true)).classList.replace("card-cta", "detail-dialog-cta");
     opener = summary;
@@ -198,7 +240,7 @@ if (zoomTriggers.length && typeof HTMLDialogElement === "function") {
 
   zoomTriggers.forEach(trigger => trigger.addEventListener("click", () => {
     const source = document.getElementById(trigger.dataset.zoomTarget);
-    img.src = source.currentSrc || source.src;
+    img.src = source.dataset.zoomSrc || source.currentSrc || source.src;
     img.alt = source.alt;
     opener = trigger;
     scale = 1; x = 0; y = 0;
