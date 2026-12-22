@@ -479,18 +479,22 @@ h1,h2,h3 { letter-spacing: -.035em; }
   .home-itinerary-copy h3 { font-size: clamp(1.25rem, 4vw, 1.7rem); }
   .home-itinerary-copy p { margin-bottom: 9px; font-size: .78rem; }
   .home-itinerary-copy .itinerary-button { min-height: 30px; padding: 5px 12px; font-size: .74rem; }
-  .home-itinerary img { width: 52%; object-position: center 42%; }
+  .home-itinerary img { width: 52%; object-position: left center; }
 }
 @media (max-width: 400px) {
   .home-itinerary-copy { width: 69%; padding-inline: 14px; }
 }
 
 /* A smooth mosque-arch edge for the Muslim-friendly photograph. */
-.home-muslim-visual { position: relative; height: 195px; isolation: isolate; }
+.home-muslim-visual { position: relative; height: auto; aspect-ratio: 358 / 309; width: 100%; max-width: 226px; isolation: isolate; }
 .home-muslim-visual::before { content: ""; position: absolute; inset: 7px -15px 7px 9px; z-index: 0; background: #dfe8d9; border-radius: 16px; -webkit-mask: url("ornaments/mosque-edge-mask.svg") center / 100% 100% no-repeat; mask: url("ornaments/mosque-edge-mask.svg") center / 100% 100% no-repeat; pointer-events: none; }
 .home-muslim-visual .home-muslim-photo { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; border-radius: 16px; -webkit-mask: url("ornaments/mosque-edge-mask.svg") center / 100% 100% no-repeat; mask: url("ornaments/mosque-edge-mask.svg") center / 100% 100% no-repeat; }
+@media (min-width: 601px) {
+  .home-muslim-grid { grid-template-columns: minmax(0, 226px) minmax(0, 1fr); }
+}
 @media (max-width: 600px) {
-  .home-muslim-visual { height: 220px; }
+  .home-muslim-visual { max-width: none; aspect-ratio: auto; height: 220px; }
+  .home-muslim-visual .home-muslim-photo { object-position: center 26%; }
   .home-muslim-visual::before { right: -12px; }
 }
 /* Compact heritage footer. */

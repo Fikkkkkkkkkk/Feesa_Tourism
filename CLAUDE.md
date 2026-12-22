@@ -39,9 +39,9 @@ To read the PDF/docx text, extract it with Python (`pypdf` is installed; the doc
 
 - **Enquiry email:** the sources say `aesthetictravel&tours@gmail.com`, which is not a valid Gmail address. It is used in `assets/site.js` and `contact.html`. Left as is for now at the user's request.
 - **Social handles:** listed as `aesthetictravel&tours`, also invalid on Instagram and TikTok. Footer social icons stay as non-link placeholders until real URLs are given.
-- **Package prices:** the PDF gives Penang Starter as "FROM 360" (no currency) and Penang Signature as "FROM RM530" (no per-person rule); only Penang Lite says "From RM350 per person". The site shows RM360 and RM530 as "starting price" at the user's request (Dec 2026); confirm the currency and per-person basis when the user can.
+- **Package prices:** the PDF gives Penang Starter as "FROM 360" (no currency) and Penang Signature as "FROM RM530" (no per-person rule); only Penang Lite says "From RM350 per person". The site shows RM360 and RM530 as "starting price" at the user's request (Dec 2026); the note under the cards says all prices are per person (user wording, Dec 2026).
 - **Tagline:** the PDF names the tour "From Historical *Perspectives* to Modernisation"; the mockup and site say "*Heritage*". Ask which is correct before changing either.
-- **Privacy Policy / Terms:** placeholder text in the footer; no pages exist yet.
+- **Footer notice:** "This website is for academic purposes only." replaced the Privacy Policy / Terms placeholders on all pages at the user's request (Dec 2026). Do not add those back.
 - **Photo rights:** `assets/mosque-kapitan-keling.jpg` and `assets/place-penang-hill.jpg` have no recorded credit.
 
 Phone/WhatsApp `011-12260564` is confirmed from the PDF.
