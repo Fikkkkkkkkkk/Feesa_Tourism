@@ -359,3 +359,62 @@ if (videoButtons.length && typeof HTMLDialogElement === "function") {
     if (opener) opener.focus();
   });
 }
+const photoButtons = [...document.querySelectorAll(".photo-open")];
+if (photoButtons.length && typeof HTMLDialogElement === "function") {
+  const viewer = document.createElement("dialog");
+  viewer.className = "photo-viewer";
+  viewer.setAttribute("aria-label", "Photo viewer");
+  viewer.innerHTML =
+    '<img alt="">' +
+    '<button type="button" class="photo-prev" aria-label="Previous photo">‹</button>' +
+    '<button type="button" class="photo-next" aria-label="Next photo">›</button>' +
+    '<button type="button" class="photo-close" aria-label="Close photo">×</button>';
+  document.body.appendChild(viewer);
+  const img = viewer.querySelector("img");
+  let set = [], index = 0;
+  const show = next => {
+    index = (next + set.length) % set.length;
+    const source = set[index].querySelector("img");
+    img.src = source.src;
+    img.alt = source.alt;
+  };
+  photoButtons.forEach(button => button.addEventListener("click", () => {
+    set = [...button.closest("ul").querySelectorAll(".photo-open")];
+    viewer.querySelectorAll(".photo-prev, .photo-next").forEach(arrow => { arrow.hidden = set.length < 2; });
+    show(set.indexOf(button));
+    viewer.showModal();
+    viewer.querySelector(".photo-close").focus();
+  }));
+  viewer.querySelector(".photo-prev").addEventListener("click", () => show(index - 1));
+  viewer.querySelector(".photo-next").addEventListener("click", () => show(index + 1));
+  viewer.querySelector(".photo-close").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", event => { if (event.target === viewer || event.target === img) viewer.close(); });
+  viewer.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft") show(index - 1);
+    if (event.key === "ArrowRight") show(index + 1);
+  });
+  viewer.addEventListener("close", () => set[index].focus());
+}
+document.querySelectorAll(".photo-slider").forEach(slider => {
+  const controls = document.createElement("div");
+  controls.className = "slider-controls";
+  controls.innerHTML =
+    '<button type="button" aria-label="Scroll to previous photos">‹</button>' +
+    '<button type="button" aria-label="Scroll to more photos">›</button>';
+  slider.before(controls);
+  const [back, forward] = controls.children;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const move = direction => slider.scrollBy({
+    left: direction * slider.clientWidth * 0.8,
+    behavior: calm.matches ? "auto" : "smooth"
+  });
+  const update = () => {
+    back.disabled = slider.scrollLeft < 4;
+    forward.disabled = slider.scrollLeft + slider.clientWidth > slider.scrollWidth - 4;
+  };
+  back.addEventListener("click", () => move(-1));
+  forward.addEventListener("click", () => move(1));
+  slider.addEventListener("scroll", update, { passive: true });
+  new ResizeObserver(update).observe(slider);
+  update();
+});

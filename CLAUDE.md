@@ -13,7 +13,7 @@ Static tourism website for **Aesthetic Travel & Tours**, promoting a 3-day herit
 
 - Plain HTML pages, one shared stylesheet `assets/site.css`, one shared script `assets/site.js` (vanilla JS). No build step, no package manager, no framework.
 - Fonts: Playfair Display (headings) and DM Sans (body) from Google Fonts.
-- Every page repeats the same header (with the "Explore Penang" dropdown and a "Travel Essentials" link) and footer. A change to either must be made on **all** pages.
+- Every page repeats the same header (with the "Explore Penang" dropdown and "Travel Essentials" and "Gallery" links) and footer. A change to either must be made on **all** pages.
 
 | File | Page |
 |---|---|
@@ -22,6 +22,7 @@ Static tourism website for **Aesthetic Travel & Tours**, promoting a 3-day herit
 | `contact.html` | Contact details and enquiry form (opens the visitor's email app) |
 | `itinerary.html` | 3-day itinerary and the three packages, with a link to Travel Essentials |
 | `travel-essentials.html` | Accommodation (the four hotel cards), transportation and travel takaful, moved here from the itinerary |
+| `gallery.html` | Trip photos in three groups (food, attractions, group) and the trip vlog |
 | `food-flavours.html`, `culture-traditions.html`, `entertainment-recreation.html`, `places-to-explore.html`, `history-heritage.html`, `mosques-islamic-heritage.html` | The six "Explore Penang" pages |
 
 ## Source of truth for content
@@ -55,6 +56,7 @@ Phone/WhatsApp `011-12260564` is confirmed from the PDF.
 - Accommodation (on `travel-essentials.html`) uses `.lodging-card` cards (not `.stay-card`, an old unused class with clashing rules). Urban Suites is the featured card and uses the user-supplied photo `assets/urban-suites-penang-exterior.webp` (the earlier collage `urban-suites-penang.webp` is kept but unused). The three alternative hotels use user-supplied photos: `assets/cititel-express-penang.webp`, `assets/sunway-hotel-georgetown.webp` and `assets/royale-chulan-penang.webp`. All four hotel pop-ups follow the same layout (Location, Price note, Facilities as a `.facility-icons` grid, Muslim traveller considerations), with addresses, facilities and check-in times taken from each hotel's official website. Each lodging card has a "Hotel Website" button (`.hotel-site-link`) beside "Google Maps" inside `.card-cta-group`.
 - Food prices for Hameediyah and Restoran Kapitan are the user-approved estimates, marked "(est.)".
 - Homepage videos: `.hero-play` (icon only, before "Explore Penang") and `.about-play` (beside "Learn More") take a YouTube link in `data-youtube`. Each stays hidden until a valid link is set; `site.js` plays it in a pop-up via youtube-nocookie.com, loaded only on click.
+- Gallery page (`gallery.html`): the user's own trip photos in three sliders (`.photo-slider`, food, attractions, group), saved as `assets/trip-<group>-NN.webp` (not `gallery-*`, which are unused hotel photos). Each `li` sets `--ratio` (width / height) so nothing is cropped, and photos show no captions (removed at the user's request); keep the alt text for screen readers, but do not name places or dishes that are not visible in the photo or confirmed by the user. The user compared the slider with a bento grid and chose the slider. The vlog takes a YouTube link in `data-youtube` on `.vlog-play`. Do not add stock or PDF photos here.
 - Keep all images local in `assets/`. Do not hotlink external images (they fail offline and left blank tiles before).
 - Compress before use: WebP, at most ~1600px on the long side, quality ~80 (Pillow is installed). Keep the original files; do not delete them.
 - The church sketch is served as `assets/heritage-church-sketch.webp`, rendered from `Colonial Church Under Palm-Lined Skies.svg` (4.8 MB). Its transparent background must be preserved.
