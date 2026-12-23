@@ -60,6 +60,7 @@ Phone/WhatsApp `011-12260564` is confirmed from the PDF.
 - Keep all images local in `assets/`. Do not hotlink external images (they fail offline and left blank tiles before).
 - Compress before use: WebP, at most ~1600px on the long side, quality ~80 (Pillow is installed). Keep the original files; do not delete them.
 - The church sketch is served as `assets/heritage-church-sketch.webp`, rendered from `Colonial Church Under Palm-Lined Skies.svg` (4.8 MB). Its transparent background must be preserved.
+- The pages use `assets/george-town-hero-hijab.webp`, an edit of `george-town-hero.png` in which the walking woman wears a hijab (user request, Dec 2026). Do not switch back to the original.
 - `george-town-hero` and `penang-food-spread` are AI-generated artistic images; alt text and copy must not present them as real photos of named businesses.
 - Give the hero image `fetchpriority="high"`; give images below the fold `loading="lazy"`.
 
