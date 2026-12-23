@@ -1005,3 +1005,9 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   .photo-slider { --slide-height: 230px; gap: 10px; }
   .slider-controls { margin: -6px 0 12px; }
 }
+
+/* Illustrated page banners: keep the drawing on the right in view on narrow screens */
+.page-banner > img { object-position: 72% center; }
+.page-banner::before { background: linear-gradient(90deg, #102e27e6 0%, #102e27b8 42%, #102e2726 72%, #102e2700 100%); }
+@media (max-width: 900px) { .page-banner::before { background: linear-gradient(0deg, #102e27eb 0%, #102e27c7 55%, #102e2740 100%); } }
+@media (max-width: 600px) { .page-banner > img { object-position: 76% center; } }
