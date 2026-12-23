@@ -972,7 +972,16 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 .vlog-icon { display: grid; place-items: center; width: 72px; height: 72px; border: 2px solid #fff; border-radius: 50%; }
 .vlog-icon svg { width: 30px; height: 30px; transform: translateX(1px); }
 .vlog-soon .vlog-icon { opacity: .55; }
-.vlog-play:hover .vlog-icon { background: #fff; color: var(--green); }
+.vlog-play { position: relative; }
+.vlog-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vlog-label { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 14px; padding: 72px 24px 22px; background: linear-gradient(transparent, rgba(8, 30, 23, .85)); }
+.vlog-label .vlog-icon { width: 60px; height: 60px; background: rgba(8, 30, 23, .5); }
+@media (max-width: 600px) {
+  .vlog-label { gap: 10px; padding: 40px 14px 12px; }
+  .vlog-label .vlog-icon { width: 44px; height: 44px; }
+  .vlog-label .vlog-icon svg { width: 20px; height: 20px; }
+}
+.vlog-play:hover .vlog-label .vlog-icon { background: #fff; color: var(--green); }
 .vlog-play:focus-visible { outline: 3px solid #f3c98b; outline-offset: -6px; border-radius: 18px; }
 @media (max-width: 600px) {
   .gallery-jump { gap: 8px; margin-bottom: 34px; }
