@@ -1011,3 +1011,10 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 .page-banner::before { background: linear-gradient(90deg, #102e27e6 0%, #102e27b8 42%, #102e2726 72%, #102e2700 100%); }
 @media (max-width: 900px) { .page-banner::before { background: linear-gradient(0deg, #102e27eb 0%, #102e27c7 55%, #102e2740 100%); } }
 @media (max-width: 600px) { .page-banner > img { object-position: 76% center; } }
+
+/* Meal allowance policy under the package cards */
+.meal-policy { display: flex; gap: 16px; align-items: flex-start; max-width: 860px; margin: 26px auto 0; padding: 20px 24px; border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 12px; background: #fffdf7; }
+.meal-policy h3 { margin: 4px 0 8px; color: var(--green); font: 700 1.05rem/1.3 "DM Sans", sans-serif; letter-spacing: 0; }
+.meal-policy p { margin: 0; font-size: .93rem; line-height: 1.6; }
+.meal-policy p + p { margin-top: 8px; }
+@media (max-width: 600px) { .meal-policy { flex-direction: column; gap: 10px; padding: 18px; } }
