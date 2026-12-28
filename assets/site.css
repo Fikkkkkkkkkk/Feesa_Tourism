@@ -511,6 +511,9 @@ h1,h2,h3 { letter-spacing: -.035em; }
 .social-icons { display: flex; align-items: center; gap: 8px; }
 .social-icon { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; color: #f0f3e8; }
 .social-icon svg { width: 19px; height: 19px; }
+.home-footer-grid .social-icons a.social-icon:not(.button):not(.home-footer-brand) { position: relative; display: inline-flex; margin: 0; }
+a.social-icon::after { content: ""; position: absolute; inset: -12px -4px -12px -12px; }
+a.social-icon:hover { color: #e4c98e; }
 .home-footer-bottom { position: relative; z-index: 2; align-items: center; gap: 12px; padding: 10px 0 14px; font-size: .7rem; }
 .footer-legal { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 7px; }
 @media (max-width: 1000px) {
@@ -1018,3 +1021,11 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 .meal-policy p { margin: 0; font-size: .93rem; line-height: 1.6; }
 .meal-policy p + p { margin-top: 8px; }
 @media (max-width: 600px) { .meal-policy { flex-direction: column; gap: 10px; padding: 18px; } }
+
+/* Aesthetic Travel & Tours logo: emblem and wordmark side by side */
+.brand, .home-footer-brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand-emblem, .brand-wordmark { display: block; width: auto; flex: none; }
+.brand .brand-emblem { height: 54px; }
+.brand .brand-wordmark { height: 34px; }
+.home-footer-brand .brand-emblem { height: 78px; }
+.home-footer-brand .brand-wordmark { height: 38px; }
