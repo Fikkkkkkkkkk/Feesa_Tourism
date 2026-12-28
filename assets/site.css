@@ -513,6 +513,7 @@ h1,h2,h3 { letter-spacing: -.035em; }
 .social-icon svg { width: 19px; height: 19px; }
 .home-footer-grid .social-icons a.social-icon:not(.button):not(.home-footer-brand) { position: relative; display: inline-flex; margin: 0; }
 a.social-icon::after { content: ""; position: absolute; inset: -12px -4px -12px -12px; }
+a.social-icon:last-child::after { inset: -12px -12px -12px -4px; }
 a.social-icon:hover { color: #e4c98e; }
 .home-footer-bottom { position: relative; z-index: 2; align-items: center; gap: 12px; padding: 10px 0 14px; font-size: .7rem; }
 .footer-legal { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 7px; }
